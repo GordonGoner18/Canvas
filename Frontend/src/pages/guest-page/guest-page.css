@@ -1,0 +1,9 @@
+#Guest-page-body{
+    display: flex;
+    flex-direction: column;
+}
+
+#Guest-page-body #hello-label{
+    color: white;
+    margin: 0 auto;
+}
