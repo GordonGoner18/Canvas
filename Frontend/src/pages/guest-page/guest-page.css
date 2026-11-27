@@ -1,9 +1,86 @@
-#Guest-page-body{
-    display: flex;
-    flex-direction: column;
+body:has(#Guest-page-body) {
+    margin: 0;
+    background: #111b32;
+    color: #edf1ff;
+    font-family: system-ui, sans-serif;
 }
 
-#Guest-page-body #hello-label{
+#root > div:has(> #Guest-page-body) {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    min-height: 100svh;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: 0 clamp(1rem, 6vw, 5rem);
+}
+
+#Guest-page-body {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    width: calc(100% - .65rem);
+    min-height: clamp(22rem, 58svh, 38rem);
+    margin-block: auto;
+    padding: clamp(3.75rem, 8vw, 7rem) clamp(1.5rem, 7vw, 6rem);
+    border: 1px solid #c5cce0;
+    border-radius: .5rem 1.5rem .5rem .5rem;
+    background-color: #faf8f1;
+    background-image: repeating-linear-gradient(
+        to bottom, transparent 0 1.94rem, #c6cfe1 1.94rem 2rem
+    );
+    box-shadow: .45rem .45rem 0 #b9c8ed, .65rem .65rem 0 #4963ab;
+}
+
+/* Перфорация по верхнему краю листа. */
+#Guest-page-body::before {
+    content: "";
+    position: absolute;
+    inset: .875rem 1.5rem auto;
+    height: .65rem;
+    background: radial-gradient(circle, #28354d .25rem, transparent .29rem)
+        left center / 1.8rem 100% repeat-x;
+    pointer-events: none;
+}
+
+#hello-label {
+    max-width: 15ch;
+    color: #152542;
+    font: 600 clamp(2.5rem, 7vw, 6rem) / 1.12 "Oswald", system-ui, sans-serif;
+        text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+#reg-button {
+    min-height: 3rem;
+    padding: .75rem 2.5rem;
+    border: 1px solid transparent;
+    border-radius: .5rem;
+    background: #214ab3;
     color: white;
-    margin: 0 auto;
+    font: 600 1.125rem / 1.4 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+#reg-button:hover {
+    background: #183a90;
+}
+
+#reg-button:focus-visible {
+    outline: 3px solid #ec903a;
+    outline-offset: 3px;
+}
+
+#Guest-page-body + footer {
+    padding-block: 1.25rem;
+    border-top: 1px solid #37435c;
+}
+
+#Guest-page-body + footer label {
+    color: #bbc8df;
 }

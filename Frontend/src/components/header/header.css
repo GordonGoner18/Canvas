@@ -1,0 +1,58 @@
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    padding: .75rem clamp(.75rem, 3vw, 1.5rem);
+    border: 1px solid #37435c;
+    border-radius: 0 0 .875rem .875rem;
+    background: #182641;
+    font-family: system-ui, sans-serif;
+}
+
+.site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #faf8f1;
+    font: 600 1.75rem / 1 "Oswald", system-ui, sans-serif;
+    text-decoration: none;
+}
+
+.site-header__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    min-width: 0;
+}
+
+.site-header__nav a {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .5rem .75rem;
+    border-radius: .5rem;
+    color: #dce5f8;
+    font-size: .9375rem;
+    text-decoration: none;
+}
+
+.site-header__nav a:hover {
+    background: #273d62;
+    color: white;
+}
+
+.site-header a:focus-visible {
+    outline: 2px solid #f5b76e;
+    outline-offset: 2px;
+}
+
+@media (max-width: 32rem) {
+    .site-header__nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+}

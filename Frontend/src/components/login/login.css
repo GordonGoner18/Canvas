@@ -1,0 +1,8 @@
+.Login-body {
+    width: min(100% - .5rem, 26rem);
+    padding-block: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+.Login-body .reg-submit {
+    margin-top: 1rem;
+}

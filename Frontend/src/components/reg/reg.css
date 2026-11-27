@@ -1,0 +1,141 @@
+body:has(.Reg-body) {
+    margin: 0;
+    background: #111b32;
+    font-family: system-ui, sans-serif;
+}
+
+#root > div:has(> .Reg-body) {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-height: 100svh;
+    width: min(100%, 76rem);
+    margin-inline: auto;
+    padding: 1rem clamp(1rem, 6vw, 5rem);
+}
+
+.Reg-body {
+    box-sizing: border-box;
+    display: grid;
+    gap: .5rem;
+    width: min(100% - .5rem, 30rem);
+    margin: auto;
+    padding: clamp(1rem, 5vw, 2.5rem);
+    border: 1px solid #c5cce0;
+    border-radius: .5rem 1.5rem .5rem .5rem;
+    background: #faf8f1;
+    box-shadow: .35rem .35rem 0 #b9c8ed, .5rem .5rem 0 #4963ab;
+    color: #152542;
+}
+
+.Reg-body h1 {
+    margin: 0 0 .5rem;
+    font: 600 clamp(1.75rem, 6vw, 2.75rem) / 1.15 "Oswald", system-ui, sans-serif;
+}
+
+.Reg-body .switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem;
+    margin-bottom: .5rem;
+    padding: .25rem;
+    border-radius: .5rem;
+    background: #e5ebf7;
+}
+
+.Reg-body .switch a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding-inline: .25rem;
+    border-radius: .375rem;
+    color: #21407a;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.Reg-body .switch a.active {
+    background: #214ab3;
+    color: white;
+}
+
+.Reg-body label {
+    margin-top: .35rem;
+    font-weight: 600;
+}
+
+.Reg-body input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: .65rem .75rem;
+    border: 1px solid #8190aa;
+    border-radius: .5rem;
+    background: white;
+    color: inherit;
+    font: inherit;
+}
+
+.Reg-body .reg-password {
+    position: relative;
+}
+
+.Reg-body .reg-password input {
+    padding-right: 3rem;
+}
+
+.Reg-body .passowrd-toggle {
+    position: absolute;
+    inset: 1px 1px 1px auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    border: 0;
+    border-radius: .5rem;
+    background: transparent;
+    cursor: pointer;
+}
+
+.Reg-body .passowrd-toggle img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.Reg-body .error-message {
+    padding: .65rem .75rem;
+    border-radius: .5rem;
+    background: #fce8e6;
+    color: #8b211a;
+    overflow-wrap: anywhere;
+}
+
+.Reg-body .reg-submit {
+    min-height: 48px;
+    margin-top: .75rem;
+    padding: .65rem 1rem;
+    border: 0;
+    border-radius: .5rem;
+    background: #214ab3;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.Reg-body .reg-submit:hover {
+    background: #183a90;
+}
+
+.Reg-body :is(input, button, a):focus-visible {
+    outline: 2px solid #214ab3;
+    outline-offset: 2px;
+}
+
+.Reg-body + footer {
+    padding-block: 1rem;
+    border-top: 1px solid #37435c;
+}
