@@ -4,9 +4,17 @@ import openeye from '../../img/eye-open.png'
 import closeeye from '../../img/eye-close.png'
 import { useState } from "react";
 import { checkEmail, checkPassword, checkName } from "../../utils/validation";
-import { regreqest } from "../../api/reg-api";
+import { reqsendemial } from "../../api/reg-api";
+import type { StateForCheckCode } from "../../types/types";
+import type { preUser } from "../../interface/interfaces";
 
-export default function Reg(){
+
+interface Props {
+    purpose: StateForCheckCode;
+    setPreuser: ({email, name, password}: preUser) => void;
+}
+
+export default function Reg({purpose, setPreuser} : Props){
     const [showpassword, setShowpassword] = useState<boolean>(false)
     const [errormessage, setErrormessage] = useState<string>('')
     const [name, setName] = useState<string>('')
@@ -30,9 +38,10 @@ export default function Reg(){
             return false
         }else{
             setErrormessage('')
-            const reqest = await regreqest(name, email, password, new Date())
+            const reqest = await reqsendemial(email, purpose.purpose)
             if(reqest.status){
-                navigate('/success-reg')
+                setPreuser({email: email, name: name, password: password})
+                navigate('/regemailcode')
             }else{
                 setErrormessage(reqest.reason)
             }

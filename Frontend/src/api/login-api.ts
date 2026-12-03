@@ -1,8 +1,8 @@
+import type { User } from "../interface/interfaces"
 import type { LoginResult } from "../types/types"
 
-export async function loginreqest (name: string, email: string, password: string): Promise<LoginResult>{
+export async function loginreqest (email: string, password: string): Promise<LoginResult>{
     const data = {
-        name: name,
         email: email,
         password: password,
     }
@@ -15,13 +15,12 @@ export async function loginreqest (name: string, email: string, password: string
             },
             body: JSON.stringify(data)
         })
-
         if(reqest.ok){
-            return {status: true}
+            const user: User | null = await reqest.json()
+            return {status: true, user: user}
         }else{
             return {status: false, reason: await reqest.json().then(({message})=>message)}
         }
-
     }catch(err: any){
         console.log(err)
         return {status: false, reason: err.toString()}

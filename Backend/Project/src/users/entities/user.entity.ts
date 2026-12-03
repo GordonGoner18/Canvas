@@ -1,1 +1,17 @@
-export class User {}
+import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+
+@Entity('Users')
+export class Users {
+    @Column()
+    @PrimaryGeneratedColumn()
+    id: number;
+    @Column({default: ''})
+    name: string;
+    @Column({default: ''})
+    password: string;
+    @Column({unique: true})
+    email: string;
+    @Column({nullable: true})
+    regdate: Date;
+}
+

@@ -3,6 +3,10 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { UsersModule } from './users/users.module.js';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Users } from './users/entities/user.entity.js';
+import { EmailModule } from './email/email.module.js';
+import { EmailEntetyForReg } from './email/entities/email.entity.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -15,7 +19,18 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: 'YOUR_APP_SECRET',
       serviceId: 'poroject',
     }),
+    TypeOrmModule.forRoot({
+      type: "postgres",
+      host: process.env.DB_HOST ?? 'localhost',
+      port: Number(process.env.DB_PORT ?? 5432),
+      username: process.env.DB_USER,
+      database: process.env.DB_NAME,
+      password: process.env.DB_PASSWORD,
+      entities: [Users,EmailEntetyForReg],
+      synchronize: true
+    }),
     UsersModule,
+    EmailModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,27 +1,23 @@
-import {  NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import '../reg/reg.css'
 import './login.css'
 import openeye from '../../img/eye-open.png'
 import closeeye from '../../img/eye-close.png'
 import { useState } from "react";
-import { checkEmail, checkPassword, checkName } from "../../utils/validation";
+import { checkEmail, checkPassword} from "../../utils/validation";
 import { loginreqest } from "../../api/login-api";
+import type { User } from "../../interface/interfaces";
 
-export default function Login(){
+export default function Login({ setUser }: { setUser: (value: User | null) => void}){
     const [showpassword, setShowpassword] = useState<boolean>(false)
     const [errormessage, setErrormessage] = useState<string>('')
-    const [name, setName] = useState<string>('')
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
 
     const navigate = useNavigate()
 
     const check = async function(){
-        if(checkName(name) !== true){
-            setErrormessage(checkName(name) as string)
-            return false
-        }
-        else if(checkEmail(email) !== true){
+        if(checkEmail(email) !== true){
             setErrormessage(checkEmail(email) as string)
             return false
         }
@@ -30,8 +26,9 @@ export default function Login(){
             return false
         }else{
             setErrormessage('')
-            const reqest = await loginreqest(name, email, password)
+            const reqest = await loginreqest(email, password)
             if(reqest.status){
+                setUser(reqest.user)
                 navigate('/success-reg')
             }else{
                 setErrormessage(reqest.reason)
@@ -46,8 +43,6 @@ export default function Login(){
                 <NavLink to="/login">Вход</NavLink>
                 <NavLink to="/reg">Регистрация</NavLink>
             </div>
-            <label>Введите имя</label>
-            <input placeholder="введите ваше имя" value={name} onChange={(e) => setName(e.target.value)}></input>
             <label>Введите почту</label>
             <input placeholder="введите вашу почту" value={email} onChange={(e) => setEmail(e.target.value)}></input>
             <label>Введите пароль</label>

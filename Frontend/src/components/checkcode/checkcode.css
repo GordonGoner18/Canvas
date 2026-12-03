@@ -1,0 +1,52 @@
+.checkcode-card {
+    width: min(100% - .5rem, 28rem);
+    gap: .75rem;
+}
+
+.checkcode-card .checkcode-input {
+    min-height: 3.5rem;
+    font-size: clamp(1.375rem, 6vw, 2rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    letter-spacing: .35em;
+    padding-inline-start: calc(.75rem + .35em);
+    text-align: center;
+}
+
+.checkcode-card .error-message {
+    margin: 0;
+}
+
+.checkcode-actions {
+    display: grid;
+    grid-template-columns: minmax(5rem, 1fr) minmax(0, 2fr);
+    align-items: stretch;
+    gap: .75rem;
+    margin-top: .5rem;
+}
+
+.checkcode-card .reg-submit {
+    margin: 0;
+}
+
+.checkcode-back {
+    display: grid;
+    place-items: center;
+    min-height: 3rem;
+    padding: .5rem;
+    border: 1px solid #8190aa;
+    border-radius: .5rem;
+    color: #21407a;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.checkcode-back:hover {
+    background: #e5ebf7;
+}
+
+@media (max-width: 24rem) {
+    .checkcode-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
