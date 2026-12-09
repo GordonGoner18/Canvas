@@ -1,7 +1,7 @@
 import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity('EmailEntetyForReg')
-export class EmailEntetyForReg {
+export class EmailEntetyForReg{
     @PrimaryGeneratedColumn()
     id: number;
     @Column({default: ''})

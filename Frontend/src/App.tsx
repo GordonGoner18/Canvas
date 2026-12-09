@@ -4,9 +4,12 @@ import Layout from "./layout/layout";
 import Reg from "./components/reg/reg";
 import Login from "./components/login/login";
 import Checkcode from "./components/checkcode/checkcode";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Home from "./pages/home-page/home-page";
-import type { User } from "./interface/interfaces";
+import type { User, SuccesMessage } from "./interface/interfaces";
+import Notfound from "./pages/notfound-page/notfound-page";
+import SuccesMassage from "./components/success-message/succes-massage";
+import { AuntificationRequest } from "./api/user-api";
 
 export default function App(){
 
@@ -19,12 +22,29 @@ export default function App(){
 
   const [preuser, setPreuser] = useState<preUser | null>(null)
   const [user, setUser] = useState<User | null>(null)
+  const [succesmassage, setSuccesmassage] = useState<SuccesMessage | null >(null)
+
+  useEffect(()=>{
+    const auntefication = async () => {
+      try{
+        const getuser = await AuntificationRequest()
+        if(getuser.status){
+          setUser(getuser.user)
+          console.log(user)
+        }
+      }catch(err){
+        console.log(err)
+      }
+    }
+    auntefication()
+    return
+  },[])
 
   return(
     <div>
       <Routes>
         <Route path="/" element={<Layout/>}>
-          <Route index element={user !== null ? <Home/> : <Guest/>}/>
+          <Route index element={user !== null ? <Home user={user}/> : <Guest/>}/>
         </Route>
         <Route path="/login" element={<Layout/>}>
           <Route index element={user !== null ? <Navigate to={'/'}/> : < Login setUser={setUser}/>}/>
@@ -33,7 +53,11 @@ export default function App(){
           <Route index element={<Reg setPreuser={setPreuser} purpose={{purpose: 'reg'}}/>}/>
         </Route>
         <Route path="/regemailcode" element={<Layout />}>
-          <Route index element={preuser !== null ? <Checkcode preuser={preuser} setPreuser={setPreuser} purpose={{purpose: 'reg'}}/> : <Navigate to={'/reg'} replace/>}/>
+          <Route index element={preuser !== null ? <Checkcode setSuccesmassage={setSuccesmassage} preuser={preuser} setPreuser={setPreuser} purpose={{purpose: 'reg'}}/> : <Navigate to={'/reg'} replace/>}/>
+        </Route>
+        <Route path="*" element={<Notfound/>}/> 
+        <Route path="/success-massage" element={<Layout/>}>
+          <Route element={succesmassage !== null ?<SuccesMassage purpose={succesmassage}/> : <Navigate to={'/'}/>}/>
         </Route>
       </Routes>
     </div>

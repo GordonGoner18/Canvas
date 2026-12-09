@@ -1,0 +1,19 @@
+import { Column, Entity, JoinColumn, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Users } from "./user.entity.js";
+
+@Entity('SessionCookie')
+export class SessionEntity{
+    @PrimaryGeneratedColumn()
+    id: number;
+    @OneToMany(()=>Users,(user)=>user.id)
+    @JoinColumn({
+        name: 'userId',
+        referencedColumnName: 'id',
+    })
+    @Column()
+    userId: number;
+    @Column()
+    expiresAt: Date;
+    @Column()
+    token: string;
+}

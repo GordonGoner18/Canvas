@@ -1,9 +1,3 @@
-    export interface User{
-        name: string;
-        email: string;
-        regdate: Date;
-    }
-
 export interface CheckCodeForReg{
     code: string;
     purpose: string;
@@ -19,3 +13,34 @@ export interface preUser {
     password: string;
 }
 
+export interface SuccesMessage{
+    forthat: string;
+    to: string;
+}
+
+export interface Notes{
+    notedate: Date;
+    value: {
+        title: string;
+        text: string;
+    }
+}
+
+export interface Plans {
+    plandate: Date;
+    until: Date;    
+    value: {
+        title: string;
+        text: string;
+    }
+    checked: boolean;
+    checkdate: Date;
+}
+
+export interface User{
+    name: string;
+    email: string;
+    regdate: Date;
+    note: Notes[] | null;
+    plans: Plans[] | null;
+}

@@ -13,6 +13,7 @@ export async function loginreqest (email: string, password: string): Promise<Log
             headers: {
                 'Content-Type': 'application/json'
             },
+            credentials: 'include',
             body: JSON.stringify(data)
         })
         if(reqest.ok){
@@ -25,5 +26,22 @@ export async function loginreqest (email: string, password: string): Promise<Log
         console.log(err)
         return {status: false, reason: err.toString()}
     }
+    
+}
 
+export async function LogOut(){
+    try{
+        const reqest = await fetch('http://localhost:3000/api/logout',{
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'include',
+        })
+        if(reqest.ok){
+            window.location.reload()
+        }
+    }catch(err){
+        console.log(err)
+    }
 }

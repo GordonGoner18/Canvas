@@ -1,0 +1,77 @@
+body:has(#succes-massage) {
+    margin: 0;
+    background: #111b32;
+    font-family: system-ui, sans-serif;
+}
+
+#root > div:has(> #succes-massage) {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-height: 100svh;
+    width: min(100%, 76rem);
+    margin-inline: auto;
+    padding: 1rem clamp(1rem, 6vw, 5rem);
+}
+
+#succes-massage {
+    box-sizing: border-box;
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    width: min(100%, 30rem);
+    margin: auto;
+    padding: clamp(1.5rem, 6vw, 3rem);
+    border: 1px solid #c5cce0;
+    border-radius: .5rem 1.5rem .5rem .5rem;
+    background: #faf8f1;
+    box-shadow: .35rem .35rem 0 #b9c8ed, .5rem .5rem 0 #4963ab;
+    color: #152542;
+    text-align: center;
+}
+
+#succes-massage::before {
+    content: "";
+    box-sizing: border-box;
+    width: 3.25rem;
+    aspect-ratio: 1;
+    border: 1px solid #a7cfb6;
+    border-radius: 50%;
+    background:
+        linear-gradient(45deg, transparent 38%, #236642 39% 61%, transparent 62%)
+            .85rem 1.45rem / .65rem .65rem no-repeat,
+        linear-gradient(-45deg, transparent 40%, #236642 41% 59%, transparent 60%)
+            1.3rem .96rem / 1.05rem 1.15rem no-repeat,
+        #e3f2e7;
+}
+
+#succes-massage > label {
+    font-size: clamp(1.375rem, 5vw, 2rem);
+    font-weight: 650;
+    line-height: 1.25;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+#succes-massage > button {
+    width: min(100%, 16rem);
+    min-height: 3rem;
+    padding: .65rem 1rem;
+    border: 0;
+    border-radius: .5rem;
+    background: #214ab3;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#succes-massage > button:hover {
+    background: #183a90;
+}
+
+#succes-massage > button:focus-visible {
+    outline: 3px solid #ec903a;
+    outline-offset: 3px;
+}

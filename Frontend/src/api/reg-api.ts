@@ -79,7 +79,7 @@ export async function checkcodeforreg(code: string, purpose: string, email: stri
         })
     
         if(reqest.ok){
-            return {status: true}
+            return {status: true}   
         }else{
             return {status: false, reason: await reqest.json().then(({message})=>message)}
         }

@@ -1,10 +1,16 @@
 import { Link } from "react-router-dom";
+import "./notfound-page.css";
 
-export default function Notfound(){
-    return(
-        <div id="Notfound-body">
-            <label>Страница не найдена 404</label>
-            <Link to={'/'}>На главную</Link>
-        </div>
-    )
+export default function Notfound() {
+    return (
+        <main id="Notfound-body">
+            <div className="notfound-card">
+                <h1>
+                    <span className="notfound-code">404</span>
+                    Страница не найдена
+                </h1>
+                <Link to="/">На главную</Link>
+            </div>
+        </main>
+    );
 }

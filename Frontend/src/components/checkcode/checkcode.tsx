@@ -4,15 +4,16 @@ import { checkcodeforreg } from "../../api/reg-api"
 import { Link, useNavigate } from "react-router-dom"
 import '../reg/reg.css'
 import './checkcode.css'
-import type { preUser } from "../../interface/interfaces"
+import type { preUser, SuccesMessage } from "../../interface/interfaces"
 
 interface Props{
     purpose: StateForCheckCode;
     preuser: PreUser;
     setPreuser: (value:preUser | null) => void 
+    setSuccesmassage: (value:SuccesMessage | null) => void
 }
 
-export default function Checkcode({purpose, preuser, setPreuser}: Props){
+export default function Checkcode({purpose, preuser, setPreuser, setSuccesmassage}: Props){
     const [code, Setcode] = useState('')
     const [errormessage, setErrormessage] = useState('')
     const navigate = useNavigate()
@@ -48,7 +49,10 @@ export default function Checkcode({purpose, preuser, setPreuser}: Props){
                                         console.log(code, purpose.purpose, preuser.email, preuser.name, preuser.password)
                                         if (res.status === true) {
                                             setPreuser(null)
-                                            navigate('succes-reg')
+                                            switch(purpose.purpose){
+                                                case 'reg': setSuccesmassage({forthat: 'Вы успешно зарегистрировались', to: 'login'})
+                                            }
+                                            navigate('/success-massage')
                                         } else  {
                                             setErrormessage(res.reason)
                                         }

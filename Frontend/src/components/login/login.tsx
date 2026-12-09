@@ -29,7 +29,8 @@ export default function Login({ setUser }: { setUser: (value: User | null) => vo
             const reqest = await loginreqest(email, password)
             if(reqest.status){
                 setUser(reqest.user)
-                navigate('/success-reg')
+                console.log(reqest.user)
+                navigate('/')
             }else{
                 setErrormessage(reqest.reason)
             }

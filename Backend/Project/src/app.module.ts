@@ -4,9 +4,10 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { UsersModule } from './users/users.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Users } from './users/entities/user.entity.js';
+import { NotesEntity, PlansEntity, Users } from './users/entities/user.entity.js';
 import { EmailModule } from './email/email.module.js';
 import { EmailEntetyForReg } from './email/entities/email.entity.js';
+import { SessionEntity } from './users/entities/cookie.entity.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -26,7 +27,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       username: process.env.DB_USER,
       database: process.env.DB_NAME,
       password: process.env.DB_PASSWORD,
-      entities: [Users,EmailEntetyForReg],
+      entities: [Users,EmailEntetyForReg,SessionEntity,NotesEntity,PlansEntity],
       synchronize: true
     }),
     UsersModule,

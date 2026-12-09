@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import './header.css'
+import { LogOut } from "../../api/login-api";
 
 export default function Header() {
     return (
@@ -10,6 +11,7 @@ export default function Header() {
                 <Link to="/">Профиль</Link>
                 <Link to="/">Записи</Link>
                 <Link to="/">Мысли</Link>
+                <Link to="/" onClick={()=>{LogOut()}}>Выйти</Link>
             </nav>
         </header>
     )
