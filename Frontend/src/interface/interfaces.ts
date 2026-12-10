@@ -35,6 +35,7 @@ export interface Plans {
     }
     checked: boolean;
     checkdate: Date;
+    id: number;
 }
 
 export interface User{
@@ -43,4 +44,12 @@ export interface User{
     regdate: Date;
     note: Notes[] | null;
     plans: Plans[] | null;
+}
+
+export interface PlanFroSend{
+    value: {
+        title: string;
+        text: string;
+    }
+    until: Date | null;    
 }

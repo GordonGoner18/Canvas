@@ -10,6 +10,8 @@ import type { User, SuccesMessage } from "./interface/interfaces";
 import Notfound from "./pages/notfound-page/notfound-page";
 import SuccesMassage from "./components/success-message/succes-massage";
 import { AuntificationRequest } from "./api/user-api";
+import Plans from './pages/plans-page/plans-page'
+import MakePlane from "./pages/make-plan/make-plane";
 
 export default function App(){
 
@@ -58,6 +60,12 @@ export default function App(){
         <Route path="*" element={<Notfound/>}/> 
         <Route path="/success-massage" element={<Layout/>}>
           <Route element={succesmassage !== null ?<SuccesMassage purpose={succesmassage}/> : <Navigate to={'/'}/>}/>
+        </Route>
+        <Route path="/plans" element={<Layout/>}>
+          <Route index element={user !== null ? <Plans plans={user.plans}/> : <Login setUser={setUser}/>}/>
+        </Route>
+        <Route path="/makeplan" element={<Layout/>}>
+          <Route index element={user !== null ? <MakePlane/> : <Login setUser={setUser}/>}/>
         </Route>
       </Routes>
     </div>

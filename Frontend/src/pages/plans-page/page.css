@@ -1,0 +1,120 @@
+body:has(.plans-body) {
+    margin: 0;
+    background: #111b32;
+    font-family: system-ui, sans-serif;
+}
+
+#root > div:has(> .plans-body) {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    width: min(100%, 76rem);
+    min-height: 100svh;
+    margin-inline: auto;
+    padding: 0 clamp(1rem, 6vw, 5rem) 1rem;
+}
+
+.plans-body {
+    display: grid;
+    grid-template-columns: minmax(13rem, 1fr) minmax(0, 2fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    color: #152542;
+    overflow-wrap: anywhere;
+}
+
+.plans-button-body,
+.plans-review-body {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: .5rem 1.5rem .5rem .5rem;
+}
+
+.plans-button-body {
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    gap: .65rem;
+    max-height: 65svh;
+    overflow-y: auto;
+    background: #182641;
+    border: 1px solid #37435c;
+    color: #faf8f1;
+}
+
+.plans-button-body h1,
+.plans-review-body h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 3vw, 1.9rem);
+    line-height: 1.2;
+}
+
+.plans-button-body h1 {
+    margin-bottom: .5rem;
+}
+
+.plans-button-body h2 {
+    margin: 0;
+    color: #bbc8df;
+    font: 400 1rem / 1.55 system-ui, sans-serif;
+}
+
+.plans-button {
+    flex: none;
+    min-height: 2.875rem;
+    padding: .65rem 1rem;
+    border: 1px solid #49638c;
+    border-radius: .5rem;
+    background: #243855;
+    color: #edf1ff;
+    font: 600 1rem / 1.4 system-ui, sans-serif;
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.plans-button:hover {
+    background: #304b76;
+}
+
+.plans-button:focus-visible {
+    outline: 3px solid #ec903a;
+    outline-offset: 2px;
+}
+
+.plans-review-body {
+    min-height: 16rem;
+    border: 1px solid #c5cce0;
+    background: #faf8f1;
+    box-shadow: .25rem .25rem 0 #b9c8ed;
+}
+
+.plans-review-body h1 {
+    padding-bottom: .85rem;
+    border-bottom: 2px solid #b9c8ed;
+}
+
+.plans-review-body p {
+    margin: 1rem 0 0;
+    line-height: 1.65;
+    white-space: pre-wrap;
+}
+
+.plans-body + footer {
+    margin-top: auto;
+}
+
+@media (max-width: 42rem) {
+    .plans-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .plans-button-body {
+        max-height: max(12rem, 40svh);
+    }
+
+    .plans-review-body {
+        min-height: 12rem;
+    }
+}

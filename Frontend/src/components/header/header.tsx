@@ -9,8 +9,8 @@ export default function Header() {
             <nav className="site-header__nav" aria-label="Основная навигация">
                 <Link to="/">Главная</Link>
                 <Link to="/">Профиль</Link>
-                <Link to="/">Записи</Link>
-                <Link to="/">Мысли</Link>
+                <Link to="/">Заметки</Link>
+                <Link to="/plans">Планы</Link>
                 <Link to="/" onClick={()=>{LogOut()}}>Выйти</Link>
             </nav>
         </header>

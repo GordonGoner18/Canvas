@@ -49,10 +49,7 @@ export class UsersController {
   @UseGuards(AuthGuard)
   @Get('logout')
   async LogOut(@Req() req: Request, @Res({passthrough: true}) res: Response){
-    res.cookie(SESSION_COOKIE_NAME, '',{
-      httpOnly: true,
-      sameSite: 'lax',
-    })
+    res.clearCookie(SESSION_COOKIE_NAME)
     return await this.SessionService.DelSession(req.cookies[SESSION_COOKIE_NAME])
   }
 
