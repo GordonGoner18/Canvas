@@ -67,9 +67,19 @@ body:has(#root > div > div > label + section + section) {
         font-weight: 650;
     }
 
+    .recently-palans > div:has(> input[type="checkbox"]) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        column-gap: 1rem;
+    }
+
     input[type="checkbox"] {
-        margin-inline-start: .65rem;
+        width: 1.5rem;
+        height: 1.5rem;
+        margin: 0;
         accent-color: #214ab3;
+        cursor: pointer;
     }
 
     .recently-palans p {
@@ -77,6 +87,11 @@ body:has(#root > div > div > label + section + section) {
         color: #46546b;
         line-height: 1.55;
         white-space: pre-wrap;
+    }
+
+    .recently-palans .sriked {
+        color: #536077;
+        text-decoration: line-through;
     }
 
     > div {
@@ -101,7 +116,8 @@ body:has(#root > div > div > label + section + section) {
         background: #183a90;
     }
 
-    button:focus-visible {
+    button:focus-visible,
+    input[type="checkbox"]:focus-visible {
         outline: 3px solid #ec903a;
         outline-offset: 3px;
     }
@@ -113,4 +129,5 @@ body:has(#root > div > div > label + section + section) {
             flex: 1 1 12rem;
         }
     }
+
 }

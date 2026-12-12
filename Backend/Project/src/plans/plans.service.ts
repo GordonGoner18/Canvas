@@ -41,19 +41,19 @@ export class PlansService {
     const session = await this.SessionRepository.query('SELECT "userId" FROM "SessionCookie" WHERE token = $1',[token])
     const user = await this.UserRepository.query('SELECT id FROM "Users" WHERE id = $1',[session[0].userId])
     const plan = await this.PlansRepository.query('SELECT checked, checkdate FROM "Plans" WHERE id = $1 AND "userId" = $2',[id, user[0].id])
-    let updatedplan: PlansEntity[];
+    let updatedplan;
     if(plan[0].checkdate){
       updatedplan = await this.PlansRepository.query('UPDATE "Plans" SET checked = $1 WHERE id = $2 AND "userId" = $3 RETURNING *',[!plan[0].checked,id, user[0].id])
     }else{
       updatedplan = await this.PlansRepository.query('UPDATE "Plans" SET checked = $1, checkdate = $2 WHERE id = $3 AND "userId" = $4 RETURNING *',[true, new Date(), id, user[0].id])
     }
     const newpaln: Plans = {
-      plandate: updatedplan[0].plandate,
-      until: updatedplan[0].until,
-      value: {title: updatedplan[0].title, text: updatedplan[0].text},
-      checked: updatedplan[0].checked,
-      checkdate: updatedplan[0].checkdate,
-      id: updatedplan[0].id,
+      plandate: updatedplan[0][0].plandate,
+      until: updatedplan[0][0].until,
+      value: {title: updatedplan[0][0].title, text: updatedplan[0][0].text},
+      checked: updatedplan[0][0].checked,
+      checkdate: updatedplan[0][0].checkdate,
+      id: updatedplan[0][0].id,
     }
     return newpaln
   }

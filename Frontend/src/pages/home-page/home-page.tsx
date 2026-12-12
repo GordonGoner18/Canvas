@@ -26,26 +26,20 @@ export default function Home({user, setUser}:Props){
             </label>
             <section>
                 <h1>Планы</h1>
-                {user.plans[0] ? user.plans.toSorted(({plandate: a}, {plandate: b}) => new Date(a).getTime() - new Date(b).getTime()).slice(0, 3).map((plan)=>{
+                {user.plans[0] ? user.plans.toSorted(({plandate: a}, {plandate: b}) => new Date(b).getTime() - new Date(a).getTime()).slice(0, 5).map((plan)=>{
+                    console.log(user.plans)
                     return (
                         <div className="recently-palans">
-                            {!plan.checked ? 
                             <div>
-                                <label>{plan.value.title}</label><input type="checkbox" onChange={async()=>{
+                                <label className={!plan.checked ? 'normal' : 'sriked'}>{plan.value.title}</label><input checked={plan.checked ? true : false} type="checkbox" onChange={async()=>{
                                     const request = await checkplan(plan.id)
                                     if(request.status){
-                                        UpadatePalnCheck(setUser,user,request.plan,user.plans.findIndex((prev)=>prev.id === plan.id))
+                                        const index = user.plans.findIndex((prev)=>prev.id === plan.id)
+                                        UpadatePalnCheck(setUser,user,request.plan,index)
+                                        console.log(index)
                                     }
-                                }}></input><p>{plan.value.text}</p>
-                            </div> : 
-                            <div>
-                                <s>{plan.value.title}</s><input type="checkbox" onChange={async()=>{
-                                    const request = await checkplan(plan.id)
-                                    if(request.status){
-                                        UpadatePalnCheck(setUser,user,request.plan,user.plans.findIndex((prev)=>prev.id === plan.id))
-                                    }
-                                }}></input><p></p><s>{plan.value.text}</s>
-                            </div>}
+                                }}></input><p className={!plan.checked ? 'normal' : 'sriked'}>{plan.value.text}</p>
+                            </div>
                         </div>
                     )
                 }): <h2>Планов пока нет</h2>}
