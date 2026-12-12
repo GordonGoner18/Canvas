@@ -1,9 +1,15 @@
 import { useState } from 'react'
-import { makeplanreqest } from '../../api/make-plan-api'
+import { makeplanreqest } from '../../api/plans-api'
 import './make-plane.css'
-import type { PlanFroSend } from '../../interface/interfaces'
+import type { PlanFroSend, User } from '../../interface/interfaces'
+import { useNavigate } from 'react-router-dom'
 
-export default function MakePlane(){
+interface Props{
+    setUser: (value: User | null) => void;
+    user: User;
+}
+
+export default function MakePlane({ setUser, user }: Props){
     const[plan, setPlan] = useState<PlanFroSend>({
         value: {
             title: '',
@@ -12,11 +18,13 @@ export default function MakePlane(){
         until: null,
     })
     const [errormessage, setErrormessage] = useState<string>()
+    const navigate = useNavigate()
 
-    const checkdata = ():string | true => {
-        if(!plan.value.text) return 'поле с описанием обязательное'
-        else if(!plan.value.title) return 'поле с именем обязательное'
-        return true
+    const checkdata = ():void | true => {
+        if(plan.value.title === "") setErrormessage('поле с именем обязательное')
+        else if(plan.value.text === "") setErrormessage('поле с описанием обязательное')
+        else if(plan.until === null) setErrormessage('Укажите дату и время выполнения')
+        else return true
     }
 
     return(
@@ -42,21 +50,35 @@ export default function MakePlane(){
                     }
                 }
             ))}}  className="input-for-text" placeholder="максимальная длина 200 символов"></textarea>
-            <p>Срок выполнения</p>
-            <input onChange={(e)=>{setPlan(prev => (
-                {
-                    until: new Date(e.target.value),
-                    value:{
-                        ...prev.value,
-                    }
-                }
-            ))}} type="date"/>
+            <p id="plan-deadline-label">Дата и время выполнения</p>
+            <input
+                type="datetime-local"
+                step={60}
+                aria-labelledby="plan-deadline-label"
+                onChange={(event) => {
+                    const value = event.currentTarget.value
+                    const until = value ? new Date(value) : null
+                    setPlan(prev => ({ ...prev, until }))
+                }}
+            />
             <p className='error-message'>{errormessage}</p>
             <button onClick={()=>{
-                if(typeof checkdata !== 'string'){
-                    makeplanreqest(plan)
-                }else{
-                    setErrormessage(checkdata)
+                if(checkdata() === true){
+                    setErrormessage('')
+                    console.log(plan)
+                    makeplanreqest(plan).then((res)=>{
+                        if(res.status){
+                            setUser(
+                                {
+                                    ...user,
+                                    plans: [...user.plans, res.plan]
+                                }
+                            )
+                            navigate('/plans')
+                        }else{
+                            setErrormessage(String(res.reason))
+                        }
+                    })
                 }
             }} className="submit">Продолжить</button>
         </div>

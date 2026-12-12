@@ -11,3 +11,4 @@ export type MakePlanResult = {status: true, plan: Plans}| {status: false, reason
 export type StateForCheckCode = {purpose: 'reg'} | {purpose: ''}
 
 export type PreUser = {email: string, password: string, name: string}
+

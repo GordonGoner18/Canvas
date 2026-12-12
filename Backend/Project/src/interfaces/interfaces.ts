@@ -4,6 +4,7 @@ export interface Notes{
         title: string;
         text: string;
     }
+    id: number
 }
 
 export interface Plans {
@@ -12,9 +13,10 @@ export interface Plans {
     value: {
         title: string;
         text: string;
-    }
+    };
     checked: boolean;
-    checkdate: Date;
+    checkdate: Date | null;
+    id: number;
 }
 
 export interface FullUser{
@@ -22,8 +24,8 @@ export interface FullUser{
     name: string;
     email: string;
     regdate: Date;
-    note: Notes[];
-    plans: Plans[];
+    note: Notes[] | [];
+    plans: Plans[] | [];
 }
 
 export interface User{

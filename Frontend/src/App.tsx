@@ -32,7 +32,7 @@ export default function App(){
         const getuser = await AuntificationRequest()
         if(getuser.status){
           setUser(getuser.user)
-          console.log(user)
+          console.log(getuser.user)
         }
       }catch(err){
         console.log(err)
@@ -46,7 +46,7 @@ export default function App(){
     <div>
       <Routes>
         <Route path="/" element={<Layout/>}>
-          <Route index element={user !== null ? <Home user={user}/> : <Guest/>}/>
+          <Route index element={user !== null ? <Home setUser={setUser} user={user}/> : <Guest/>}/>
         </Route>
         <Route path="/login" element={<Layout/>}>
           <Route index element={user !== null ? <Navigate to={'/'}/> : < Login setUser={setUser}/>}/>
@@ -65,7 +65,7 @@ export default function App(){
           <Route index element={user !== null ? <Plans plans={user.plans}/> : <Login setUser={setUser}/>}/>
         </Route>
         <Route path="/makeplan" element={<Layout/>}>
-          <Route index element={user !== null ? <MakePlane/> : <Login setUser={setUser}/>}/>
+          <Route index element={user !== null ? <MakePlane setUser={setUser} user={user}/> : <Login setUser={setUser}/>}/>
         </Route>
       </Routes>
     </div>

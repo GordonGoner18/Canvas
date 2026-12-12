@@ -86,4 +86,8 @@ div:has(> .input-for-title):has(> .input-for-text) {
         min-height: 10rem;
     }
 
+    > .error-message{
+        color: red;
+    }
+
 }

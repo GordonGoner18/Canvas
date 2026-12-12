@@ -34,7 +34,7 @@ export interface Plans {
         text: string;
     }
     checked: boolean;
-    checkdate: Date;
+    checkdate: Date | null;
     id: number;
 }
 
@@ -42,8 +42,8 @@ export interface User{
     name: string;
     email: string;
     regdate: Date;
-    note: Notes[] | null;
-    plans: Plans[] | null;
+    note: Notes[] | [];
+    plans: Plans[] | [];
 }
 
 export interface PlanFroSend{

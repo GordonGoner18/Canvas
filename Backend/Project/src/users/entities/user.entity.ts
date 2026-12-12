@@ -16,47 +16,5 @@ export class Users implements User {
     regdate: Date;
 }
 
-@Entity('Notes')
-export class NotesEntity{
-    @Column()
-    @PrimaryGeneratedColumn()
-    id: number;
-    @Column()
-    title: string;
-    @Column()
-    text: string;
-    @Column()
-    notedate: Date;
-    @OneToMany(()=> Users, (user)=>user.id)
-    @JoinColumn({
-        name: 'userId',
-        referencedColumnName: 'id',
-    })
-    user!: Users
-}
 
-@Entity('Plans')
-export class PlansEntity{
-    @Column()
-    @PrimaryGeneratedColumn()
-    id: number;
-    @Column()
-    title: string;
-    @Column()
-    text: string;
-    @Column()
-    plandate: Date;
-    @Column()
-    checked: boolean;
-    @Column()
-    checkdate: Date;
-    @Column()
-    until: Date;
-    @OneToMany(()=> Users, (user)=>user.id)
-    @JoinColumn({
-        name: 'userId',
-        referencedColumnName: 'id',
-    })
-    user!: Users
-}
 

@@ -1,5 +1,5 @@
 import { CanActivate, ExecutionContext, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
-import { SessionService } from "./users.cookie.service.js";
+import { SessionService } from "../users/users.cookie.service.js";
 import { SESSION_COOKIE_NAME } from "../const/consts.js";
 
 @Injectable()
@@ -14,7 +14,6 @@ export class AuthGuard implements CanActivate{
         else{
             const session = await this.SessionService.FindSession(token)
             if(!session) throw new NotFoundException()
-            request.userId = session
         }
         return true
     }

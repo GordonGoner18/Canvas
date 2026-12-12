@@ -1,13 +1,14 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { NotesEntity, PlansEntity, Users } from './entities/user.entity.js';
+import { Users } from './entities/user.entity.js';
 import { Repository } from 'typeorm';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import bcrypt from 'bcrypt';
 import { EmailDto } from './dto/finduserbyemail.js';
 import { LoginDto } from './dto/logindto.js';
 import { FullUser, Notes, Plans } from '../interfaces/interfaces.js';
-import { CreateNoteDto, CreatePlanDto } from './dto/create-note-and-plans-dto.js';
+import { PlansEntity } from '../plans/entities/plan.entity.js';
+import { NotesEntity } from '../notes/entities/note.entity.js';
 
 @Injectable()
 export class UsersService {
@@ -31,14 +32,35 @@ export class UsersService {
     async GetUser(body: LoginDto){
         const user = await this.UserRepository.query('SELECT * FROM "Users" WHERE email = $1',[body.email])
         if(user[0]){
+            const plans: PlansEntity[] = await this.PlansRepository.query('SELECT * FROM "Plans" WHERE "userId" = $1',[user[0].id])
+            const notes:NotesEntity[] = await this.PlansRepository.query('SELECT * FROM "Notes" WHERE "userId" = $1',[user[0].id])
+            const processpalns:Plans[] = plans.map((plan)=>({
+                plandate: plan.plandate,
+                until: plan.until, 
+                value: {
+                    title: plan.title,
+                    text: plan.text,
+                },
+                checked: plan.checked,
+                checkdate: plan.checkdate,
+                id: plan.id,
+            }))
+            const processnote:Notes[] = notes.map((note)=>({
+            notedate: note.notedate,
+            value: {
+                title: note.title,
+                text: note.text,
+            },
+            id: note.id
+            }))
             if(await bcrypt.compare(body.password, user[0].password)){
                 const FullUser:FullUser = {
                     id: user[0].id,
                     name: user[0].name,
                     email: user[0].email,
                     regdate: user[0].regdate,
-                    note: user[0].note,
-                    plans: user[0].plans
+                    note: processnote,
+                    plans: processpalns,
                 }
                 return FullUser
             }else{
@@ -48,55 +70,43 @@ export class UsersService {
             throw new NotFoundException('пользователь не найден')
         }
     }
-
-    async CreateNote(body: CreateNoteDto){
-        const user = await this.UserRepository.query('SELECT id FROM "Users" WHERE email = $1',[body.email])
-        if(user[0]){
-            await this.NotesRepository.query('INSERT INTO "Notes" (title, text, notedate, "userId") VALUES ($1, $2, $3, $4)',[body.title, body.text, new Date(), user[0].id])
-            const note: Notes = {
-                notedate: new Date(),
-                value: {
-                    title: body.title,
-                    text: body.text,
-                }
-            }
-            return note
-        }else{
-            throw new NotFoundException('Пользователь не найден')
-        }
-    }
-
-    async CreatePlan(body: CreatePlanDto){
-        const user = await this.UserRepository.query('SELECT id FROM "Users" WHERE email = $1',[body.email])
-        if(user[0]){
-            await this.PlansRepository.query('INSER INTO "Notes" (title, text, plandate, checked, checkdate, until, "userId") VALUES ($1, $2, $3, $4, $5, $6)',[body.title, body.text, new Date(), body.checked, body.until, user[0].id])
-            const plan: Plans = {
-                plandate: new Date(),
-                until: body.until,
-                value: {
-                    title: body.title,
-                    text: body.text,
-                },
-                checked: body.checked,
-                checkdate: body.checkdate,
-            }
-        return plan
-        }else{
-            throw new NotFoundException('Пользователь не найден')
-        }
-    }
-
+    
+    
     async GetUsesById(id: number){
         const user = await this.UserRepository.query('SELECT * FROM "Users" WHERE id = $1',[id])
-        const FullUser:FullUser = {
-            id: user[0].id,
-            name: user[0].name,
-            email: user[0].email,
-            regdate: user[0].regdate,
-            note: user[0].note,
-            plans: user[0].plans
+        if(user[0]){
+            const plans: PlansEntity[] = await this.PlansRepository.query('SELECT * FROM "Plans" WHERE "userId" = $1',[user[0].id])
+            const notes:NotesEntity[] = await this.PlansRepository.query('SELECT * FROM "Notes" WHERE "userId" = $1',[user[0].id])
+            const processpalns:Plans[] = plans.map((plan)=>({
+                plandate: plan.plandate,
+                until: plan.until, 
+                value: {
+                    title: plan.title,
+                    text: plan.text,
+                },
+                checked: plan.checked,
+                checkdate: plan.checkdate,
+                id: plan.id,
+            }))
+            const processnote:Notes[] = notes.map((note)=>({
+            notedate: note.notedate,
+            value: {
+                title: note.title,
+                text: note.text,
+            },
+            id: note.id
+            }))
+            const FullUser:FullUser = {
+                name: user[0].name,
+                email: user[0].email,
+                regdate: user[0].regdate,
+                note: processnote,
+                plans: processpalns,
+            }
+            return FullUser
+        }else{
+            throw new NotFoundException()
         }
-        return FullUser
     }
 
 }

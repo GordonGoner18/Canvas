@@ -29,7 +29,7 @@ export default function Plans({plans}: Props){
             <section className="plans-review-body">
                 <h1>{(plans && index) ? plans[index].value.title : 'Здесь будут ваши планы'}</h1>
                 <p>{(plans && index) ? plans[index].value.text : ''}</p>
-                {(plans && index) && plans[index].checked && <h6>{plans[index].checkdate.getTime()}</h6>}
+                {(plans && index) && (plans[index].checked && plans[index].checkdate) && <h6>{plans[index].checkdate.getTime()}</h6>}
             </section>
         </div>
     )

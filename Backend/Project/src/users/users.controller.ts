@@ -1,11 +1,9 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, ConflictException, UseGuards, Req, Res, BadRequestException } from '@nestjs/common';
 import { UsersService } from './users.service.js';
-import { CreateUserDto } from './dto/create-user.dto.js';
 import { RegEmailService } from '../email/regemail.service.js';
 import { EmailDto } from './dto/finduserbyemail.js';
 import { LoginDto } from './dto/logindto.js';
-import { CreateNoteDto, CreatePlanDto } from './dto/create-note-and-plans-dto.js';
-import { AuthGuard } from './users.guard.js';
+import { AuthGuard } from '../guards/auth.guard.js';
 import type { Request, Response } from 'express';
 import { SessionService } from './users.cookie.service.js';
 import { SESSION_COOKIE_NAME, SESSION_LIMIT_MS } from '../const/consts.js';
@@ -75,16 +73,6 @@ export class UsersController {
     return await this.SessionService.DelAllSession(body)
   }
   
-
-  @Post('createnote')
-  async CreateNote(@Body() body: CreateNoteDto){
-    return await this.usersService.CreateNote(body)
-  }
-
-  @Post('createplan')
-  async CreatePlan(@Body() body: CreatePlanDto){
-    return await this.usersService.CreatePlan(body)
-  }
   @UseGuards(AuthGuard)
   @Get('autification')
   async Antification(@Req() req: Request){
