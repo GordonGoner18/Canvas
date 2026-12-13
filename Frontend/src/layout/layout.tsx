@@ -1,11 +1,16 @@
 import { Outlet } from "react-router-dom";
 import Header from "../components/header/header";
 import Footer from "../components/footer/footer";
+import type { User } from "../interface/interfaces";
 
-export default function Layout(){
+interface Props{
+    user: User | null;
+}
+
+export default function Layout({user}: Props){
     return(
         <>
-            <Header/>
+            <Header user={user}/>
             <Outlet/>
             <Footer/>
         </>

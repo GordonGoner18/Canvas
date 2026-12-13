@@ -1,10 +1,8 @@
-import {IsString, Matches } from "class-validator";
-import { foremail } from "../../ regular-expression/ regular-expression.js";
+import {IsString } from "class-validator";
 
 export class CreateNoteDto{
     @IsString()
-    @Matches(foremail, {message: 'invalid email'})
-    email: string;   
+    name: string
     @IsString()
     title: string
     @IsString()

@@ -12,6 +12,8 @@ import SuccesMassage from "./components/success-message/succes-massage";
 import { AuntificationRequest } from "./api/user-api";
 import Plans from './pages/plans-page/plans-page'
 import MakePlane from "./pages/make-plan/make-plane";
+import MakeNote from "./pages/make-note/make-note";
+import { NotesPage } from "./pages/notes-page/notes-page";
 
 export default function App(){
 
@@ -45,27 +47,33 @@ export default function App(){
   return(
     <div>
       <Routes>
-        <Route path="/" element={<Layout/>}>
+        <Route path="/" element={<Layout user={user}/>}>
           <Route index element={user !== null ? <Home setUser={setUser} user={user}/> : <Guest/>}/>
         </Route>
-        <Route path="/login" element={<Layout/>}>
+        <Route path="/login" element={<Layout user={user}/>}>
           <Route index element={user !== null ? <Navigate to={'/'}/> : < Login setUser={setUser}/>}/>
         </Route>
-        <Route path="/reg" element={<Layout/>}>
+        <Route path="/reg" element={<Layout user={user}/>}>
           <Route index element={<Reg setPreuser={setPreuser} purpose={{purpose: 'reg'}}/>}/>
         </Route>
-        <Route path="/regemailcode" element={<Layout />}>
+        <Route path="/regemailcode" element={<Layout user={user}/>}>
           <Route index element={preuser !== null ? <Checkcode setSuccesmassage={setSuccesmassage} preuser={preuser} setPreuser={setPreuser} purpose={{purpose: 'reg'}}/> : <Navigate to={'/reg'} replace/>}/>
         </Route>
         <Route path="*" element={<Notfound/>}/> 
-        <Route path="/success-massage" element={<Layout/>}>
+        <Route path="/success-massage" element={<Layout user={user}/>}>
           <Route element={succesmassage !== null ?<SuccesMassage purpose={succesmassage}/> : <Navigate to={'/'}/>}/>
         </Route>
-        <Route path="/plans" element={<Layout/>}>
-          <Route index element={user !== null ? <Plans plans={user.plans}/> : <Login setUser={setUser}/>}/>
+        <Route path="/plans" element={<Layout user={user}/>}>
+          <Route index element={user !== null ? <Plans user={user} setUser={setUser}/> : <Login setUser={setUser}/>}/>
         </Route>
-        <Route path="/makeplan" element={<Layout/>}>
+        <Route path="/makeplan" element={<Layout user={user}/>}>
           <Route index element={user !== null ? <MakePlane setUser={setUser} user={user}/> : <Login setUser={setUser}/>}/>
+        </Route>
+        <Route path="/makenote" element={<Layout user={user}/>}>
+          <Route index element={user !== null ? <MakeNote setUser={setUser} user={user}/> : <Login setUser={setUser}/>}/>
+        </Route>
+        <Route path="/notes" element={<Layout user={user}/>}>
+          <Route index element={user !== null ? <NotesPage setUser={setUser} user={user}/> : <Login setUser={setUser}/>}/>
         </Route>
       </Routes>
     </div>

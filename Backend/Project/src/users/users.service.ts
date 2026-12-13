@@ -50,6 +50,7 @@ export class UsersService {
             value: {
                 title: note.title,
                 text: note.text,
+                name: note.name,
             },
             id: note.id
             }))
@@ -77,7 +78,7 @@ export class UsersService {
         if(user[0]){
             const plans: PlansEntity[] = await this.PlansRepository.query('SELECT * FROM "Plans" WHERE "userId" = $1',[user[0].id])
             const notes:NotesEntity[] = await this.PlansRepository.query('SELECT * FROM "Notes" WHERE "userId" = $1',[user[0].id])
-            const processpalns:Plans[] = plans.map((plan)=>({
+            const processpalns:Plans[] | [] = plans.length > 0 ? plans.map((plan)=>({
                 plandate: plan.plandate,
                 until: plan.until, 
                 value: {
@@ -87,15 +88,16 @@ export class UsersService {
                 checked: plan.checked,
                 checkdate: plan.checkdate,
                 id: plan.id,
-            }))
-            const processnote:Notes[] = notes.map((note)=>({
+            })) : []
+            const processnote:Notes[] | [] = notes.length > 0 ? notes.map((note)=>({
             notedate: note.notedate,
             value: {
                 title: note.title,
                 text: note.text,
+                name: note.name,
             },
             id: note.id
-            }))
+            })) : []
             const FullUser:FullUser = {
                 name: user[0].name,
                 email: user[0].email,

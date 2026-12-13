@@ -1,4 +1,4 @@
-import type { Plans, User } from "../interface/interfaces"
+import type { Notes, Plans, User } from "../interface/interfaces"
 
 export type RegResult = {status: true} | {status: false, reason: string}
 
@@ -11,4 +11,7 @@ export type MakePlanResult = {status: true, plan: Plans}| {status: false, reason
 export type StateForCheckCode = {purpose: 'reg'} | {purpose: ''}
 
 export type PreUser = {email: string, password: string, name: string}
+
+export type MakeNoteResult = {status: true, note: Notes}| {status: false, reason?: string}
+
 

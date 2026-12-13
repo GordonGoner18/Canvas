@@ -1,0 +1,92 @@
+body:has(.make-note) {
+    margin: 0;
+    background: #111b32;
+    font-family: system-ui, sans-serif;
+}
+
+#root > div:has(> .make-note) {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    width: min(100%, 76rem);
+    min-height: 100svh;
+    margin-inline: auto;
+    padding: 0 clamp(1rem, 6vw, 5rem) 1rem;
+}
+
+.make-note {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .45rem;
+    width: min(100%, 37rem);
+    margin: auto;
+    padding: clamp(1.25rem, 5vw, 2.75rem);
+    border: 1px solid #c5cce0;
+    border-radius: .5rem 1.5rem .5rem .5rem;
+    background: #faf8f1;
+    box-shadow: .3rem .3rem 0 #b9c8ed;
+    color: #152542;
+}
+
+.make-note h1 {
+    margin: 0 0 .75rem;
+    padding-bottom: .85rem;
+    border-bottom: 2px solid #b9c8ed;
+    font: 600 clamp(1.75rem, 5vw, 2.5rem) / 1.15 "Oswald", system-ui, sans-serif;
+}
+
+.make-note label {
+    margin-top: .5rem;
+    font-weight: 600;
+}
+
+.make-note input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    padding: .65rem .85rem;
+    border: 1px solid #8190aa;
+    border-radius: .5rem;
+    background: white;
+    color: inherit;
+    font: inherit;
+}
+
+.make-note p {
+    margin: .4rem 0 0;
+    color: #972b32;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.make-note p:empty {
+    display: none;
+}
+
+.make-note button {
+    min-height: 3rem;
+    margin-top: .85rem;
+    padding: .65rem 1.5rem;
+    border: 0;
+    border-radius: .5rem;
+    background: #214ab3;
+    color: white;
+    font: 600 1rem / 1.4 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.make-note button:hover {
+    background: #183a90;
+}
+
+.make-note :is(input, button):focus-visible {
+    outline: 3px solid #214ab3;
+    outline-offset: 3px;
+}
+
+.make-note .note-text{
+    min-height: 30vh;
+}

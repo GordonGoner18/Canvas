@@ -23,7 +23,9 @@ export interface Notes{
     value: {
         title: string;
         text: string;
+        name: string;
     }
+    id: number
 }
 
 export interface Plans {

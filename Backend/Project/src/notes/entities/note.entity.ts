@@ -11,6 +11,8 @@ export class NotesEntity{
     @Column()
     text: string;
     @Column()
+    name: string;
+    @Column()
     notedate: Date;
     @ManyToOne(()=> Users, (user)=>user.id)
     @JoinColumn({

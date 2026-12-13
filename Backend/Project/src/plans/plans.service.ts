@@ -17,35 +17,38 @@ export class PlansService {
 
   async CreatePlan(body: CreatePlanDto, token: string){
     const session = await this.SessionRepository.query('SELECT "userId" FROM "SessionCookie" WHERE token = $1',[token])
-    const user = await this.UserRepository.query('SELECT id FROM "Users" WHERE id = $1',[session[0].userId])
-    if(user[0]){
-      const newplan: {id:number}[] = await this.PlansRepository.query('INSERT INTO "Plans" (title, text, plandate, until, "userId") VALUES ($1, $2, $3, $4, $5) RETURNING id',[body.value.title, body.value.text, new Date(), body.until, user[0].id])
+    if(session[0]){
+      const newplan:PlansEntity[] = await this.PlansRepository.query('INSERT INTO "Plans" (title, text, plandate, until, "userId") VALUES ($1, $2, $3, $4, $5) RETURNING *',[body.value.title, body.value.text, new Date(), body.until, session[0].userId])
       const plan: Plans = {
-        plandate: new Date(),
-        until: body.until,
+        plandate: newplan[0].plandate,
+        until: newplan[0].until,
         value: {
-          title: body.value.title,
-          text: body.value.text,
+          title: newplan[0].title,
+          text: newplan[0].text,
         },
-        checked: false,
-        checkdate: null,
+        checked: newplan[0].checked,
+        checkdate: newplan[0].checkdate,
         id: newplan[0].id,
       }
       return plan
     }else{
-      throw new NotFoundException('Пользователь не найден')
+      throw new NotFoundException('сессия не найдена')
     }
   }
   
   async CheckPaln(id: number, token: string){
     const session = await this.SessionRepository.query('SELECT "userId" FROM "SessionCookie" WHERE token = $1',[token])
-    const user = await this.UserRepository.query('SELECT id FROM "Users" WHERE id = $1',[session[0].userId])
-    const plan = await this.PlansRepository.query('SELECT checked, checkdate FROM "Plans" WHERE id = $1 AND "userId" = $2',[id, user[0].id])
+    if(session[0]){
+
+    }else{
+      throw new NotFoundException('сессия не найдена')
+    }
+    const plan = await this.PlansRepository.query('SELECT checked, checkdate FROM "Plans" WHERE id = $1 AND "userId" = $2',[id, session[0].userId])
     let updatedplan;
     if(plan[0].checkdate){
-      updatedplan = await this.PlansRepository.query('UPDATE "Plans" SET checked = $1 WHERE id = $2 AND "userId" = $3 RETURNING *',[!plan[0].checked,id, user[0].id])
+      updatedplan = await this.PlansRepository.query('UPDATE "Plans" SET checked = $1, checkdate = $2 WHERE id = $3 AND "userId" = $4 RETURNING *',[!plan[0].checked, null, id, session[0].userId])
     }else{
-      updatedplan = await this.PlansRepository.query('UPDATE "Plans" SET checked = $1, checkdate = $2 WHERE id = $3 AND "userId" = $4 RETURNING *',[true, new Date(), id, user[0].id])
+      updatedplan = await this.PlansRepository.query('UPDATE "Plans" SET checked = $1, checkdate = $2 WHERE id = $3 AND "userId" = $4 RETURNING *',[!plan[0].checked, new Date(), id, session[0].userId])
     }
     const newpaln: Plans = {
       plandate: updatedplan[0][0].plandate,

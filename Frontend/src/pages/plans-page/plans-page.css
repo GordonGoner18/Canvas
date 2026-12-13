@@ -17,7 +17,7 @@ body:has(.plans-body) {
 
 .plans-body {
     display: grid;
-    grid-template-columns: minmax(13rem, 1fr) minmax(0, 2fr);
+    grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
     gap: clamp(1rem, 3vw, 2rem);
     color: #152542;
     overflow-wrap: anywhere;
@@ -38,6 +38,7 @@ body:has(.plans-body) {
     gap: .65rem;
     max-height: 65svh;
     overflow-y: auto;
+    overscroll-behavior-y: contain;
     background: #182641;
     border: 1px solid #37435c;
     color: #faf8f1;
@@ -60,25 +61,59 @@ body:has(.plans-body) {
     font: 400 1rem / 1.55 system-ui, sans-serif;
 }
 
-.plans-button {
+.plans-button,
+.plans-body .make-plan-button {
     flex: none;
     min-height: 2.875rem;
-    padding: .65rem 1rem;
-    border: 1px solid #49638c;
+    padding: .8rem 1rem;
     border-radius: .5rem;
-    background: #243855;
-    color: #edf1ff;
     font: 600 1rem / 1.4 system-ui, sans-serif;
-    text-align: start;
     overflow-wrap: anywhere;
     cursor: pointer;
+}
+
+.plans-button {
+    border: 1px solid #49638c;
+    background: #243855;
+    color: #edf1ff;
+    text-align: start;
+}
+
+.plans-button label {
+    font-weight: 700;
+    cursor: inherit;
+}
+
+.plans-button p {
+    margin: .3rem 0 0;
+    color: #d2ddef;
+    font-size: .9375rem;
+    font-weight: 400;
+}
+
+.plans-button p:last-child {
+    margin-top: .6rem;
+    color: #b9c8de;
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.plans-button p:empty {
+    display: none;
+}
+
+.plans-button label.sriked,
+.plans-button p.sriked:not(:last-child) {
+    color: #bac7db;
+    text-decoration: line-through;
 }
 
 .plans-button:hover {
     background: #304b76;
 }
 
-.plans-button:focus-visible {
+.plans-button:focus-visible,
+.plans-body .make-plan-button:focus-visible {
     outline: 3px solid #ec903a;
     outline-offset: 2px;
 }
@@ -97,12 +132,25 @@ body:has(.plans-body) {
 
 .plans-review-body p {
     margin: 1rem 0 0;
+    max-width: 68ch;
+    font-size: 1.0625rem;
     line-height: 1.65;
     white-space: pre-wrap;
 }
 
 .plans-body + footer {
     margin-top: auto;
+}
+
+
+.plans-body .make-plan-button {
+    border: 1px solid #809fe7;
+    background: #214ab3;
+    color: white;
+}
+
+.plans-body .make-plan-button:hover {
+    background: #183a90;
 }
 
 @media (max-width: 42rem) {

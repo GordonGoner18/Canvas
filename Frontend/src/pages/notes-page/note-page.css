@@ -1,0 +1,216 @@
+body:has(.notes-page) {
+    margin: 0;
+    background: #111b32;
+    font-family: system-ui, sans-serif;
+}
+
+#root > div:has(> .notes-page) {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    width: min(100%, 76rem);
+    min-height: 100svh;
+    margin-inline: auto;
+    padding: 0 clamp(1rem, 6vw, 5rem) 1rem;
+}
+
+.notes-page {
+    display: grid;
+    grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 2rem);
+    overflow-wrap: anywhere;
+}
+
+.notes-page > section {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: clamp(1.1rem, 3vw, 2rem);
+    border-radius: .5rem 1.5rem .5rem .5rem;
+}
+
+.notes-list {
+    display: grid;
+    gap: .65rem;
+    max-height: 65svh;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    background: #182641;
+    border: 1px solid #37435c;
+    color: #edf1ff;
+}
+
+.notes-list button {
+    padding: .8rem 1rem;
+    border: 1px solid #49638c;
+    border-radius: .5rem;
+    background: #243855;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.notes-list button:empty {
+    display: none;
+}
+
+.notes-list button:hover {
+    background: #304b76;
+}
+
+.notes-list button[aria-pressed="true"] {
+    border-color: #9ebcf9;
+    box-shadow: inset .2rem 0 #9ebcf9;
+    background: #29446c;
+}
+
+.notes-list label {
+    font-weight: 700;
+    cursor: inherit;
+}
+
+.notes-list p {
+    margin: .3rem 0 0;
+    color: #d2ddef;
+    font-size: .95rem;
+}
+
+.notes-list p:last-child {
+    margin-top: .65rem;
+    color: #becbe0;
+    font-size: .85rem;
+}
+
+.notes-list h2 {
+    margin: 0;
+    font: 500 1rem / 1.5 system-ui, sans-serif;
+}
+
+.note-detail {
+    border: 1px solid #c5cce0;
+    background: #faf8f1;
+    box-shadow: .25rem .25rem 0 #b9c8ed;
+    color: #152542;
+}
+
+.note-detail h1 {
+    margin: 0;
+    padding-bottom: .85rem;
+    border-bottom: 2px solid #b9c8ed;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.note-detail > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+    margin-top: 1rem;
+}
+
+.note-detail > div > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+}
+
+.note-detail :is(input, textarea) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: .65rem .8rem;
+    border: 1px solid #c5cce0;
+    border-radius: .5rem;
+    background: white;
+    color: inherit;
+    font: inherit;
+}
+
+.note-detail input[readonly] {
+    padding-inline: 0;
+    border-color: transparent;
+    background: transparent;
+}
+
+.note-detail > div > input {
+    font-size: 1.2rem;
+    font-weight: 650;
+}
+
+.note-detail textarea {
+    min-height: 12rem;
+    resize: vertical;
+    line-height: 1.65;
+}
+
+.note-detail button:has(img) {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid #aebdd6;
+    border-radius: .5rem;
+    background: white;
+}
+
+.note-detail button img {
+    width: 1.25rem;
+    height: 1.25rem;
+    object-fit: contain;
+}
+
+.note-detail > div > button {
+    justify-self: start;
+    max-width: 100%;
+    min-height: 2.75rem;
+    padding: .65rem 1.25rem;
+    border: 0;
+    border-radius: .5rem;
+    background: #214ab3;
+    color: white;
+    font: 600 1rem / 1.4 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.note-detail > div > button:hover {
+    background: #183a90;
+}
+
+.note-detail p {
+    margin: 0;
+    color: #536077;
+    font-size: .9rem;
+}
+
+.note-detail p:empty {
+    display: none;
+}
+
+.note-detail p:not(:last-child) {
+    color: #962e34;
+}
+
+.notes-page :focus-visible {
+    outline: 3px solid #ec903a;
+    outline-offset: 2px;
+}
+
+.notes-page + footer {
+    margin-top: auto;
+}
+
+@media (max-width: 42rem) {
+    .notes-page {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .notes-list {
+        max-height: max(12rem, 40svh);
+    }
+
+    .note-detail > div > button {
+        justify-self: stretch;
+    }
+}

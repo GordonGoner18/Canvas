@@ -1,17 +1,22 @@
 import { Link } from "react-router-dom";
 import './header.css'
 import { LogOut } from "../../api/login-api";
+import type { User } from "../../interface/interfaces";
 
-export default function Header() {
+interface Props{
+    user: User | null;
+}
+
+export default function Header({user}: Props) {
     return (
         <header className="site-header">
             <Link to="/" className="site-header__brand">Canvas</Link>
             <nav className="site-header__nav" aria-label="Основная навигация">
                 <Link to="/">Главная</Link>
                 <Link to="/">Профиль</Link>
-                <Link to="/">Заметки</Link>
+                <Link to="/notes">Заметки</Link>
                 <Link to="/plans">Планы</Link>
-                <Link to="/" onClick={()=>{LogOut()}}>Выйти</Link>
+                <Link to="/login" onClick={user ? ()=>{LogOut()} : () => {}}>{user ? 'Выход' : 'Вход'}</Link>
             </nav>
         </header>
     )

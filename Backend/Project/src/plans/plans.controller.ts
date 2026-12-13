@@ -18,10 +18,10 @@ export class PlansController {
     return await this.plansService.CreatePlan(body, token)
   }
   
+  @UseGuards(AuthGuard)
   @Patch('check')
   async CheckPland(@Body('id') id: number, @Req() req: Request){
     const token = req.cookies[SESSION_COOKIE_NAME]
-    if(!token) throw new NotFoundException('сессия не найдена')
     return await this.plansService.CheckPaln(id, token)
   }
 }
