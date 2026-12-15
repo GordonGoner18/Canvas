@@ -5,8 +5,6 @@ export class EmailDto{
     @IsString()
     @Matches(foremail, {message: 'invalid email'})
     email: string;
-    @IsString()
-    purpose: string;
 }
 
 

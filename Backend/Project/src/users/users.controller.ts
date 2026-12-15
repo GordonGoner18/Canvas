@@ -1,11 +1,11 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, ConflictException, UseGuards, Req, Res, BadRequestException } from '@nestjs/common';
-import { UsersService } from './users.service.js';
-import { RegEmailService } from '../email/regemail.service.js';
+import { UsersService } from './service/users.service.js';
+import { RegEmailService } from '../email/service/regemail.service.js';
 import { EmailDto } from './dto/finduserbyemail.js';
 import { LoginDto } from './dto/logindto.js';
 import { AuthGuard } from '../guards/auth.guard.js';
 import type { Request, Response } from 'express';
-import { SessionService } from './users.cookie.service.js';
+import { SessionService } from './service/users.cookie.service.js';
 import { SESSION_COOKIE_NAME, SESSION_LIMIT_MS } from '../const/consts.js';
 import { FullUser } from '../interfaces/interfaces.js';
 import { DelAllSessionDto } from './dto/cookie.dto.js';
@@ -18,7 +18,7 @@ export class UsersController {
 
   @Post('reg-check-email')
   async CreateUser(@Body() body: EmailDto){
-    await this.RegEmailService.SendEmailForReg({email: body.email, purpose: body.purpose})
+    await this.RegEmailService.SendEmailForReg({email: body.email})
   }
 
   @Post('login')

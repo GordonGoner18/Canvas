@@ -5,8 +5,6 @@ export class SendEmailDto {
     @IsString()
     @Matches(foremail, {message: 'invalid email'})
     email: string;
-    @IsString()
-    purpose: string;
 }
 
 export class CheckCodeDto{
@@ -14,9 +12,18 @@ export class CheckCodeDto{
     @Matches(foremail, {message: 'invalid email'})
     email: string;
     @IsString()
-    purpose: string;
-    @IsString()
     code: string;
+}
+
+
+export class SendMessageDto{
+    @IsString()
+    @Matches(foremail, {message: 'invalid email'})
+    email: string;
+    @IsString()
+    massege: string;
+    @IsString()
+    header: string;
 }
 
 export class CheckCodeDtoForReg {
@@ -28,8 +35,6 @@ export class CheckCodeDtoForReg {
     @MinLength(6, {message: 'длинна кода должна быть 6 символов'})
     code: string;
     @IsString()
-    purpose: string;
-    @IsString()
     @MinLength(8, {message: 'min length 8 symbols'})
     @MaxLength(20, {message: 'max length 20 symbols'})
     @Matches(/^(?=.*[A-Za-zА-Яа-я])(?=.*\d)\S{8,20}$/, {message: 'Пароль должен содержать хотя бы одну букву и одну цифру'})
@@ -40,12 +45,8 @@ export class CheckCodeDtoForReg {
     name: string;
 }
 
-export class SendMessageDto{
-    @IsString()
-    @Matches(foremail, {message: 'invalid email'})
-    email: string;
-    @IsString()
-    massege: string;
-    @IsString()
-    header: string;
+export class CheckcodeForEditeDto{
+    @MaxLength(6, {message: 'длинна кода должна быть 6 символов'})
+    @MinLength(6, {message: 'длинна кода должна быть 6 символов'})
+    code: string;
 }

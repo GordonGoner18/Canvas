@@ -11,3 +11,11 @@ export class LoginDto{
     @Matches(foremail, {message: 'invalid email'})
     email: string;
 }
+
+export class PasswordDto{
+    @IsString()
+    @MinLength(8, {message: 'min length 8 symbols'})
+    @MaxLength(20, {message: 'max length 20 symbols'})
+    @Matches(forpassword, {message: 'Пароль должен содержать хотя бы одну букву и одну цифру'})
+    password: string;
+}

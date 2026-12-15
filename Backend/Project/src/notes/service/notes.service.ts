@@ -1,12 +1,12 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { NotesEntity } from './entities/note.entity.js';
+import { NotesEntity } from '../entities/note.entity.js';
 import { Repository } from 'typeorm';
-import { CreateNoteDto } from './dto/create-note.dto.js';
-import { SessionEntity } from '../users/entities/cookie.entity.js';
-import { Users } from '../users/entities/user.entity.js';
-import { Notes } from '../interfaces/interfaces.js';
-import { UpdateNoteDto } from './dto/update-note.dto.js';
+import { CreateNoteDto } from '../dto/create-note.dto.js';
+import { SessionEntity } from '../../users/entities/cookie.entity.js';
+import { Users } from '../../users/entities/user.entity.js';
+import { Notes } from '../../interfaces/interfaces.js';
+import { UpdateNoteDto } from '../dto/update-note.dto.js';
 
 @Injectable()
 export class NotesService {
@@ -49,5 +49,16 @@ export class NotesService {
       throw new NotFoundException('сессия не найдена')
     }
   }
-
+  
+  async DeleteNote(id: number, token: string){
+    const userId = await this.SessionRepository.query('SELECT "userId" FROM "SessionCookie" WHERE token = $1',[token])
+    if(userId[0]){
+      const delnote = await this.NotesRepository.query('DELETE FROM "Notes" WHERE "userId" = $1 AND id = $2 RETURNING id',[userId[0].userId, id])
+      return {id: delnote[0].id}
+    }else{
+      throw new NotFoundException('сессия не найдена')
+    }
+    
+  }
+  
 }

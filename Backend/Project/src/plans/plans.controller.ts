@@ -1,5 +1,5 @@
 import { Body, Controller, NotFoundException, Patch, Post, Req, UseGuards } from "@nestjs/common";
-import { PlansService } from "./plans.service.js";
+import { PlansService } from "./service/plans.service.js";
 import { CreatePlanDto } from "./dto/create-plan.dto.js";
 import type { Request } from 'express';
 import { SESSION_COOKIE_NAME } from "../const/consts.js";

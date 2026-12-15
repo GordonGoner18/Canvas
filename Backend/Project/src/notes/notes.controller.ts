@@ -1,5 +1,5 @@
-import { Body, Controller, Patch, Post, Req, UseGuards } from '@nestjs/common';
-import { NotesService } from './notes.service.js';
+import { Body, Controller, Delete, Patch, Post, Req, UseGuards } from '@nestjs/common';
+import { NotesService } from './service/notes.service.js';
 import { AuthGuard } from '../guards/auth.guard.js';
 import { CreateNoteDto } from './dto/create-note.dto.js';
 import type { Request } from 'express';
@@ -24,6 +24,13 @@ export class NotesController {
     const token = req.cookies[SESSION_COOKIE_NAME]
     const updated = await this.NotesService.EditeNote(body, token)
     return updated
+  }
+  
+  @UseGuards(AuthGuard)
+  @Delete('delete')
+  async DeleteNote(@Body() body: {id: number}, @Req() req: Request){
+    const token = req.cookies[SESSION_COOKIE_NAME]
+    return await this.NotesService.DeleteNote(body.id, token)
   }
 
 }

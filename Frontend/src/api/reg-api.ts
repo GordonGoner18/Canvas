@@ -29,18 +29,12 @@ export async function regreqest (name: string, email: string, password: string):
 
 }
 
-export async function reqsendemial(email: string, purpose: string): Promise<RegResult>{
+export async function reqsendemial(email: string): Promise<RegResult>{
     const data = {
         email: email,
-        purpose: purpose,
-    }
-    const urlelement = function(){ 
-        switch(purpose){
-            case 'reg': return 'reg-check-email'
-        }
     }
     try{
-        const reqest = await fetch(`http://localhost:3000/api/${urlelement()}`,{
+        const reqest = await fetch(`http://localhost:3000/api/reg-check-email`,{
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -60,7 +54,37 @@ export async function reqsendemial(email: string, purpose: string): Promise<RegR
 
 }
 
-export async function checkcodeforreg(code: string, purpose: string, email: string, password: string, name: string): Promise<RegResult>{
+export async function checkcodeforreg(code: string, email: string,name: string,password: string): Promise<RegResult>{
+    const data = {
+        email: email,
+        code: code,
+        name: name,
+        password: password,
+    }
+
+    try{
+        const reqest = await fetch(`http://localhost:3000/api/email/checkcodeforreg`,{
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+    
+        if(reqest.ok){
+            return {status: true}   
+        }else{
+            return {status: false, reason: await reqest.json().then(({message})=>message)}
+        }
+        
+    }catch(err: any){
+        console.log(err)
+        return {status: false, reason: String(err)}
+    }
+    
+}
+
+export async function checkcode(code: string, purpose: string, email: string, password: string, name: string): Promise<RegResult>{
     const data = {
         code: code,
         email: email,
@@ -70,7 +94,7 @@ export async function checkcodeforreg(code: string, purpose: string, email: stri
     }
 
     try{
-        const reqest = await fetch(`http://localhost:3000/api/checkcodeforreg`,{
+        const reqest = await fetch(`http://localhost:3000/api/email/checkcodeforreg`,{
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

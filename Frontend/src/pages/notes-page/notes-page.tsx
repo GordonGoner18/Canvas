@@ -2,9 +2,11 @@ import { useState } from 'react';
 import type { User } from '../../interface/interfaces'
 import { formatNoteTime } from '../../utils/format-note-time';
 import editepng from "../../img/edite.png"
+import trash from "../../img/trash-can.png"
 import './note-page.css'
-import { editenote } from '../../api/notes-api';
+import { deletenote, editenote } from '../../api/notes-api';
 import { UpadateNotes } from '../../hooks/notes.updates';
+import { useNavigate } from 'react-router-dom';
 
 interface Props{
     user: User;
@@ -15,11 +17,12 @@ export function NotesPage({user, setUser}:Props){
     const [index, setIndex] = useState<number>(0)
     const [isReadOnly, setIsReadOnly] = useState<boolean>(true)
     const [error, setError] = useState<string>('')
+    const navigate = useNavigate()
 
     return(
         <div className="notes-page">
             <section className="notes-list">
-                <button></button>
+                <button onClick={()=>{navigate('/makenote')}}>Сделать заметку</button>
                 {user.note.length > 0 ? user.note.toSorted(({notedate: a},{notedate: b})=> new Date(b).getTime() - new Date(a).getTime()).map((note)=>{
                     const i = user.note.findIndex((prev)=> prev.id === note.id)
                     return(
@@ -52,6 +55,21 @@ export function NotesPage({user, setUser}:Props){
                             )
                         }} readOnly={isReadOnly} />
                         <button><img src={editepng} alt='edite' onClick={()=>{setIsReadOnly(!isReadOnly)}}></img></button>
+                        <button><img src={trash} alt='delete' onClick={async ()=>{
+                            const request = await deletenote(user.note[index].id)
+                            if(request.status){
+                                const updatednote = [...user.note]
+                                updatednote.splice(index, 1)
+                                setUser(
+                                    {
+                                        ...user,
+                                        note: updatednote
+                                    }
+                                )
+                            }else{
+                                setError(String(request.reason))
+                            }
+                        }}></img></button>
                     </div>
                     <input aria-label="Заголовок" value={user.note[index].value.title} onChange={(e)=>{
                         const updatedtitle = [...user.note]

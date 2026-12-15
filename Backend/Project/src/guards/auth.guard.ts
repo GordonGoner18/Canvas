@@ -1,5 +1,5 @@
 import { CanActivate, ExecutionContext, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
-import { SessionService } from "../users/users.cookie.service.js";
+import { SessionService } from "../users/service/users.cookie.service.js";
 import { SESSION_COOKIE_NAME } from "../const/consts.js";
 
 @Injectable()
@@ -8,7 +8,6 @@ export class AuthGuard implements CanActivate{
     async canActivate(context: ExecutionContext):Promise<boolean>{
         const request = context.switchToHttp().getRequest();
         const token = request.cookies[SESSION_COOKIE_NAME]
-        
         if(!token) 
             throw new UnauthorizedException()
         else{

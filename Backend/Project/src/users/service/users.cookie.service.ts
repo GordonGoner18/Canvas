@@ -1,10 +1,10 @@
 import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { SessionEntity } from "./entities/cookie.entity.js";
+import { SessionEntity } from "../entities/cookie.entity.js";
 import { Repository } from "typeorm";
 import crypto from 'node:crypto';
-import { SESSION_LIMIT_MS } from "../const/consts.js";
-import { DelAllSessionDto } from "./dto/cookie.dto.js";
+import { SESSION_LIMIT_MS } from "../../const/consts.js";
+import { DelAllSessionDto } from "../dto/cookie.dto.js";
 
 @Injectable()
 export class SessionService{

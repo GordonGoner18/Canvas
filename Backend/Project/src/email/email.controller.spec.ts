@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { EmailController } from './email.controller.js';
-import { RegEmailService } from './regemail.service.js';
+import { RegEmailService } from './service/regemail.service.js';
 
 describe('EmailController', () => {
   let controller: EmailController;

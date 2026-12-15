@@ -49,7 +49,7 @@ export default function Home({user, setUser}:Props){
             </section>
             <section>
                 <h1>Заметки</h1>
-                {user.note.length > 0 ? user.note.toSorted(({notedate: a}, {notedate: b}) => b.getTime() - a.getTime()).slice(0, 2).map((note)=>{
+                {user.note.length > 0 ? user.note.toSorted(({notedate: a}, {notedate: b}) => new Date(b).getTime() - new Date(a).getTime()).slice(0, 2).map((note)=>{
                     return (
                         <div className="recently-palans">
                             <div>
@@ -62,7 +62,7 @@ export default function Home({user, setUser}:Props){
                 }): <h2>Заметок пока нет</h2>}
             </section>
             <div>
-                <button>Сделать заметку</button>
+                <button onClick={()=>{navigate('/makenote')}}>Сделать заметку</button>
                 <button onClick={()=>{navigate('/makeplan')}}>Сделать план</button>
             </div>
         </div>

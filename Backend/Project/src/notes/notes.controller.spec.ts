@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NotesController } from './notes.controller.js';
-import { NotesService } from './notes.service.js';
+import { NotesService } from './service/notes.service.js';
 
 describe('NotesController', () => {
   let controller: NotesController;

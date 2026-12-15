@@ -1,11 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Users } from '../users/entities/user.entity.js';
+import { Users } from '../../users/entities/user.entity.js';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Plans } from '../interfaces/interfaces.js';
-import { CreatePlanDto } from './dto/create-plan.dto.js';
-import { PlansEntity } from './entities/plan.entity.js';
-import { SessionEntity } from '../users/entities/cookie.entity.js';
+import { Plans } from '../../interfaces/interfaces.js';
+import { CreatePlanDto } from '../dto/create-plan.dto.js';
+import { PlansEntity } from '../entities/plan.entity.js';
+import { SessionEntity } from '../../users/entities/cookie.entity.js';
 
 @Injectable()
 export class PlansService {

@@ -44,7 +44,7 @@ export default function Checkcode({purpose, preuser, setPreuser, setSuccesmassag
                     onClick={() => {
                         if (code.length === 6) {    
                             if(Number(code)){
-                                checkcodeforreg(code, purpose.purpose, preuser.email, preuser.password, preuser.name)
+                                checkcodeforreg(code,preuser.email,preuser.name,preuser.password)
                                     .then((res) => {
                                         console.log(code, purpose.purpose, preuser.email, preuser.name, preuser.password)
                                         if (res.status === true) {

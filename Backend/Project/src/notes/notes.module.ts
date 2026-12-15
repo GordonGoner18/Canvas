@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { NotesService } from './notes.service.js';
+import { NotesService } from './service/notes.service.js';
 import { NotesController } from './notes.controller.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { NotesEntity } from './entities/note.entity.js';

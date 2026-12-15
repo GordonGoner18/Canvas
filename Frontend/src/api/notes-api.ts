@@ -1,5 +1,5 @@
 import type { CreateNote } from "../interface/notes.inteface";
-import type { MakeNoteResult } from "../types/types";
+import type { DeleteResult, MakeNoteResult } from "../types/types";
 
 export async function createnote(data: CreateNote):Promise<MakeNoteResult>{
     try{
@@ -43,6 +43,24 @@ export async function editenote(updateinfo: CreateNote, id: number):Promise<Make
         }else{
             return {status: false, reason: await request.json().then(({message})=>message)}
         }
+    }catch(err){
+        console.log(err)
+        return {status: false, reason: String(err)}
+    }
+}
+
+export async function deletenote(id:number):Promise<DeleteResult>{
+    try{
+        const reqest = await fetch("http://localhost:3000/api/notes/delete",{
+            method: 'DELETE',
+            headers: {
+                "Content-Type":"application/json"
+            },
+            credentials: 'include',
+            body: JSON.stringify({id: id})
+        })
+        if(reqest.ok) return {status: true, id: await reqest.json().then(({id})=>id)}
+        else return {status: false, reason: String(await reqest.json().then(({message})=>message))}
     }catch(err){
         console.log(err)
         return {status: false, reason: String(err)}

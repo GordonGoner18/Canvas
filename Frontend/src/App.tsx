@@ -54,7 +54,7 @@ export default function App(){
           <Route index element={user !== null ? <Navigate to={'/'}/> : < Login setUser={setUser}/>}/>
         </Route>
         <Route path="/reg" element={<Layout user={user}/>}>
-          <Route index element={<Reg setPreuser={setPreuser} purpose={{purpose: 'reg'}}/>}/>
+          <Route index element={<Reg setPreuser={setPreuser}/>}/>
         </Route>
         <Route path="/regemailcode" element={<Layout user={user}/>}>
           <Route index element={preuser !== null ? <Checkcode setSuccesmassage={setSuccesmassage} preuser={preuser} setPreuser={setPreuser} purpose={{purpose: 'reg'}}/> : <Navigate to={'/reg'} replace/>}/>

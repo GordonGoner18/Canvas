@@ -14,4 +14,8 @@ export type PreUser = {email: string, password: string, name: string}
 
 export type MakeNoteResult = {status: true, note: Notes}| {status: false, reason?: string}
 
+export type DeleteResult = {status: true, id: number} | {status: false, reason?: string}
 
+export type UpadateUser = {status: true, user: User | null} | {status: false, reason?: string}
+
+export type EditePasswordType = {status: true} | {status: false, reason?: string}
