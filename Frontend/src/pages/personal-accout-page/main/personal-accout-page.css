@@ -1,0 +1,56 @@
+body:has(.sidePanel) {
+    margin: 0;
+    background: #111b32;
+    color: #faf8f1;
+    font-family: system-ui, sans-serif;
+}
+
+#root > div:has(> div > .sidePanel) {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header header"
+        "menu   content"
+        "footer footer";
+    gap: clamp(1.25rem, 4vw, 3rem);
+    width: min(100%, 76rem);
+    min-height: 100svh;
+    margin-inline: auto;
+    padding: 0 clamp(1rem, 6vw, 5rem) 1rem;
+
+    > header { grid-area: header; }
+    > footer { grid-area: footer; }
+    > div:has(> .sidePanel) { grid-area: menu; }
+
+    > div:has(> .sidePanel) + :not(footer) {
+        grid-area: content;
+        align-self: start;
+        min-width: 0;
+    }
+}
+
+div:has(> .sidePanel) + div > section:has(> h1:only-child) {
+    padding: clamp(1.25rem, 4vw, 3rem);
+    border: 1px solid #405377;
+    border-inline-start: .3rem solid #99b5ff;
+    border-radius: .5rem 1.5rem .5rem .5rem;
+    background: #1b2b48;
+}
+
+div:has(> .sidePanel) + div > section > h1,
+div:has(> .sidePanel) + section > h1 {
+    margin: 0;
+    color: #faf8f1;
+    font: 600 clamp(2rem, 5vw, 3.75rem) / 1.12 "Oswald", system-ui, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 44rem) {
+    #root > div:has(> div > .sidePanel) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas: "header" "menu" "content" "footer";
+    }
+}

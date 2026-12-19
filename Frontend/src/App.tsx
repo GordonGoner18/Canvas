@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import Guest from "./pages/guest-page/guest-page";
-import Layout from "./layout/layout";
+import Layout from "./layout/header-layout/layout";
 import Reg from "./components/reg/reg";
 import Login from "./components/login/login";
 import Checkcode from "./components/checkcode/checkcode";
@@ -14,6 +14,14 @@ import Plans from './pages/plans-page/plans-page'
 import MakePlane from "./pages/make-plan/make-plane";
 import MakeNote from "./pages/make-note/make-note";
 import { NotesPage } from "./pages/notes-page/notes-page";
+import { AcceptPassword } from "./components/acceptpassword/accept-password";
+import PersonalAccount from "./pages/personal-accout-page/main/personal-accout-page";
+import AccountLayout from "./layout/account-layout/layout";
+import { SecurityPage } from "./pages/personal-accout-page/security/security";
+import { PersonalDataPage } from "./pages/personal-accout-page/data/data";
+import { OtherSettingsPage } from "./pages/personal-accout-page/other/other";
+import { StatisticsPage } from "./pages/personal-accout-page/statistics/statistics";
+import ChangePassword from "./pages/chage-password-page/chage-password-page";
 
 export default function App(){
 
@@ -74,6 +82,15 @@ export default function App(){
         </Route>
         <Route path="/notes" element={<Layout user={user}/>}>
           <Route index element={user !== null ? <NotesPage setUser={setUser} user={user}/> : <Login setUser={setUser}/>}/>
+        </Route>
+        <Route path="/personal-account" element={<AccountLayout user={user}/>}>
+          <Route index element={<PersonalAccount/>}/>
+          <Route path="accept-password" element={<AcceptPassword user={user}/>}/>
+          <Route path="change-password" element={<ChangePassword/>}/>
+          <Route path="security" element={<SecurityPage/>}/>
+          <Route path="personal-data" element={<PersonalDataPage/>}/>
+          <Route path="other" element={<OtherSettingsPage/>}/>
+          <Route path="statistics" element={<StatisticsPage/>}/>
         </Route>
       </Routes>
     </div>

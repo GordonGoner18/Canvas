@@ -7,13 +7,13 @@ import { useState } from "react";
 import { checkEmail, checkPassword} from "../../utils/validation";
 import { loginreqest } from "../../api/login-api";
 import type { User } from "../../interface/interfaces";
+import type { LoginInterface } from "../../interface/request.interface";
 
 export default function Login({ setUser }: { setUser: (value: User | null) => void}){
     const [showpassword, setShowpassword] = useState<boolean>(false)
     const [errormessage, setErrormessage] = useState<string>('')
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
-
     const navigate = useNavigate()
 
     const check = async function(){
@@ -26,7 +26,7 @@ export default function Login({ setUser }: { setUser: (value: User | null) => vo
             return false
         }else{
             setErrormessage('')
-            const reqest = await loginreqest(email, password)
+            const reqest = await loginreqest({email: email, password: password})
             if(reqest.status){
                 setUser(reqest.user)
                 console.log(reqest.user)

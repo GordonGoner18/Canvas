@@ -1,12 +1,8 @@
 import type { User } from "../interface/interfaces"
+import type { LoginInterface } from "../interface/request.interface"
 import type { LoginResult } from "../types/types"
 
-export async function loginreqest (email: string, password: string): Promise<LoginResult>{
-    const data = {
-        email: email,
-        password: password,
-    }
-
+export async function loginreqest (value: LoginInterface): Promise<LoginResult>{
     try{
         const reqest = await fetch('http://localhost:3000/api/login', {
             method: 'POST',
@@ -14,7 +10,7 @@ export async function loginreqest (email: string, password: string): Promise<Log
                 'Content-Type': 'application/json'
             },
             credentials: 'include',
-            body: JSON.stringify(data)
+            body: JSON.stringify(value)
         })
         if(reqest.ok){
             const user: User | null = await reqest.json()

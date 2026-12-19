@@ -68,6 +68,7 @@ export class UsersService {
                     regdate: user[0].regdate,
                     note: processnote,
                     plans: processpalns,
+                    lastpasswordchange: user[0].lastpasswordchange,
                 }
                 return FullUser
             }else{
@@ -104,12 +105,13 @@ export class UsersService {
                 },
                 id: note.id
             })) : []
-            const FullUser:FullUser = {
+            const FullUser: Omit<FullUser, 'id'> = {
                 name: user[0].name,
                 email: user[0].email,
                 regdate: user[0].regdate,
                 note: processnote,
                 plans: processpalns,
+                lastpasswordchange: user[0].lastpasswordchange,
             }
             return FullUser
         }else{
@@ -127,6 +129,12 @@ export class UsersService {
                 }else throw new ConflictException('не верный паароль')
             }else throw new NotFoundException('пользователь не найден')
         }else throw new NotFoundException('сессия не найдена')
+    }
+
+    async UpadePassword(body: PasswordDto, token: string){
+        const userId = await this.AuthSesson.query('SELECT "userId" FROM "SessionCookie" WHERE token = $1',[token])
+        const hash = await bcrypt.hash(body.password, 10)
+        await this.UserRepository.query('UPDATE "Users" SET password = $1 WHERE id = $2',[hash,userId[0].userId])
     }
     
 }

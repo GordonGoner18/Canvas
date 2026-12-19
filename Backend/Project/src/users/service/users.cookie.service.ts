@@ -13,29 +13,36 @@ export class SessionService{
     async CreateSession(userId: number){
         const token = await crypto.randomBytes(30).toString('hex')
         const expriesAt = new Date(Date.now() + SESSION_LIMIT_MS)
-        await this.SessionRepository.query('INSERT INTO "SessionCookie" ("userId", "expiresAt", token) VALUES ($1, $2, $3)',[userId, expriesAt, token])
+        await this.SessionRepository.query('INSERT INTO "SessionCookie" ("userId", "expiresAt", token, active) VALUES ($1, $2, $3, $4)',[userId, expriesAt, token, true])
         const session = await this.SessionRepository.query('SELECT * FROM "SessionCookie" WHERE token = $1',[token])
         return session[0].token
     }
 
     async FindSession(token: string){
         const session = await this.SessionRepository.query('SELECT * FROM "SessionCookie" WHERE token = $1',[token])
-        if(session[0]){
-            return session[0].userId
+        if(session[0]){ 
+            return session
         }else{
             return false
         }
     }
     
-    async DelSession(token: string){
-        return await this.SessionRepository.query('DELETE FROM "SessionCookie" WHERE token = $1',[token])
+    async Exite(token: string){
+        const userId = await this.SessionRepository.query('SELECT "userId" FROM "SessionCookie" where token = $1',[token])
+        if(!userId[0].userId) throw new NotFoundException('сессия не найдена')
+        return await this.SessionRepository.query('UPDATE "SessionCookie" SET active = $2 WHERE token = $1 AND "userId" = $3',[token, false, userId[0].userId])
     }
     
-    async DelAllSession(body:DelAllSessionDto){
-        for(let i: number = 0;i < body.token.length; i++){
-            await this.SessionRepository.query('DELETE FROM "SessionCookie" WHERE token = $1',[body.token[i]])
-        }
+    async ExiteFormAll(token: string){
+        const userId = await this.SessionRepository.query('SELECT "userId" FROM "SessionCookie" where token = $1',[token])
+        if(!userId[0].userid) throw new NotFoundException('сессия не найдена')
+        await this.SessionRepository.query('UPDATE "SessionCookie" SET active = $2 WHERE "userId" = $1',[userId[0].userId, false])  
     }
     
+    async GetUserId(token: string){
+        const session = await this.SessionRepository.query('SELECT "userId" FROM "SessionCookie" WHERE token = $1',[token])
+        if(session[0].userId) return session[0].userId 
+        else throw new NotFoundException('сессия не найдена')
+    }
 
 }

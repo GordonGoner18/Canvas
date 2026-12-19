@@ -11,7 +11,7 @@ interface Props{
     preuser: PreUser;
     setPreuser: (value:preUser | null) => void 
     setSuccesmassage: (value:SuccesMessage | null) => void
-}
+}   
 
 export default function Checkcode({purpose, preuser, setPreuser, setSuccesmassage}: Props){
     const [code, Setcode] = useState('')

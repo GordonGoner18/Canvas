@@ -1,0 +1,87 @@
+.sidePanel {
+    display: grid;
+    gap: .45rem;
+    padding: clamp(.85rem, 2vw, 1.25rem);
+    border: 1px solid #c5cce0;
+    border-radius: .5rem 1.5rem .5rem .5rem;
+    background: #faf8f1;
+    box-shadow: .25rem .25rem 0 #b9c8ed;
+}
+
+.sidePanel > input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 3.25rem;
+    margin-bottom: .85rem;
+    padding: .65rem .8rem .65rem 2.75rem;
+    border: 2px solid #4266b5;
+    border-radius: .7rem;
+    background: #edf3ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214ab3' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") .85rem center / 1.25rem no-repeat;
+    color: #152542;
+    font: inherit;
+}
+
+.sidePanel > input:focus {
+    border-color: #214ab3;
+    background-color: white;
+    box-shadow: 0 0 0 .2rem #cedcff;
+}
+
+.sidePanel > input:has(+ label) {
+    margin-bottom: 0;
+}
+
+.sidePanel > input + label {
+    margin: 0 .25rem .4rem;
+    padding: .2rem .6rem .65rem;
+    border-bottom: 1px solid #d5dce7;
+    color: #48566c;
+    font: 400 .9375rem / 1.5 system-ui, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.sidePanel > :is(a, button) {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 2.75rem;
+    padding: .55rem .85rem;
+    border: 0;
+    border-radius: .45rem;
+    color: #243856;
+    font: 600 1rem / 1.4 system-ui, sans-serif;
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.sidePanel > button {
+    background: #e6ecfa;
+    color: #1e428e;
+}
+
+.sidePanel > :is(a, button):hover {
+    background: #d7e2fa;
+}
+
+.sidePanel > a[aria-current="page"] {
+    background: #214ab3;
+    color: white;
+    box-shadow: inset .25rem 0 #9fbaff;
+}
+
+.sidePanel > :focus-visible {
+    outline: 3px solid #214ab3;
+    outline-offset: 2px;
+}
+
+@media (max-width: 44rem) {
+    .sidePanel {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    }
+
+    .sidePanel > :is(input, label, button) {
+        grid-column: 1 / -1;
+    }
+}

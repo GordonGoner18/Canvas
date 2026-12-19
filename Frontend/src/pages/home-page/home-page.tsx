@@ -4,6 +4,7 @@ import "./home-page.css";
 import { checkplan } from "../../api/plans-api";
 import { UpadatePalnCheck } from "../../hooks/updatepalns";
 import { formatPlanTime } from "../../utils/format-plan-time";
+import { hellotime } from "../../utils/hellotime";
 
 interface Props{
     user: User,
@@ -11,13 +12,6 @@ interface Props{
 }
 
 export default function Home({user, setUser}:Props){
-    const now = ()=>new Date().getHours()
-    const hellotime = () =>{
-        if(now() > 6 && now() <= 12) return "Доброе утро "
-        else if(now() > 12 && now() <= 18) return "Добрый день "
-        else if(now() > 18) return "Добрый вечер "
-        else if(now() > 0 && now() <= 6) return "Доброй ночи "
-    }
     const navigate = useNavigate()
 
     return(

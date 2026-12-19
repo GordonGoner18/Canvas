@@ -14,6 +14,8 @@ export class Users implements User {
     email: string;
     @Column({nullable: true})
     regdate: Date;
+    @Column({nullable: true})
+    lastpasswordchange: Date;
 }
 
 

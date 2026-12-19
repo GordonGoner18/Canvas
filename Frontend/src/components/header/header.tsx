@@ -13,7 +13,7 @@ export default function Header({user}: Props) {
             <Link to="/" className="site-header__brand">Canvas</Link>
             <nav className="site-header__nav" aria-label="Основная навигация">
                 <Link to="/">Главная</Link>
-                <Link to="/">Профиль</Link>
+                <Link to="/personal-account">Профиль</Link>
                 <Link to="/notes">Заметки</Link>
                 <Link to="/plans">Планы</Link>
                 <Link to="/login" onClick={user ? ()=>{LogOut()} : () => {}}>{user ? 'Выход' : 'Вход'}</Link>

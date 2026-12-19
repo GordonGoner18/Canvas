@@ -20,11 +20,7 @@ export interface Plans {
     id: number;
 }
 
-export interface FullUser{
-    id?: number;
-    name: string;
-    email: string;
-    regdate: Date;
+export interface FullUser extends Omit<User, 'password'>{
     note: Notes[] | [];
     plans: Plans[] | [];
 }
@@ -35,4 +31,12 @@ export interface User{
     email: string;
     regdate: Date;
     password: string;
+    lastpasswordchange: null | Date;
+}
+
+export interface sessions{
+    id: number;
+    active: boolean;
+    os: string | null
+    browser: string | null;
 }

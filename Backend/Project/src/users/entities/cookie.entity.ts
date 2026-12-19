@@ -16,4 +16,10 @@ export class SessionEntity{
     expiresAt: Date;
     @Column()
     token: string;
+    @Column({nullable: true})
+    os: string;
+    @Column({default: true})
+    active: boolean;
+    @Column({nullable: true})
+    browser: string;
 }

@@ -2,7 +2,7 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, ConflictException, U
 import { UsersService } from './service/users.service.js';
 import { RegEmailService } from '../email/service/regemail.service.js';
 import { EmailDto } from './dto/finduserbyemail.js';
-import { LoginDto } from './dto/logindto.js';
+import { LoginDto, PasswordDto } from './dto/logindto.js';
 import { AuthGuard } from '../guards/auth.guard.js';
 import type { Request, Response } from 'express';
 import { SessionService } from './service/users.cookie.service.js';
@@ -31,12 +31,13 @@ export class UsersController {
         sameSite: 'lax',
         maxAge: SESSION_LIMIT_MS,
       })
-      const FullUser:FullUser = {
+      const FullUser:Omit<FullUser, 'id'> = {
         name: user.name,
         email: user.email,
         regdate: user.regdate,
         note: user.note,
-        plans: user.plans
+        plans: user.plans,
+        lastpasswordchange: user.lastpasswordchange,
       }
       return FullUser
     }else{
@@ -47,37 +48,44 @@ export class UsersController {
   @UseGuards(AuthGuard)
   @Get('logout')
   async LogOut(@Req() req: Request, @Res({passthrough: true}) res: Response){
+    const token = req.cookies[SESSION_COOKIE_NAME]
     res.clearCookie(SESSION_COOKIE_NAME)
-    return await this.SessionService.DelSession(req.cookies[SESSION_COOKIE_NAME])
+    return await this.SessionService.Exite(token)
   }
 
   @UseGuards(AuthGuard)
-  @Post('delsession')
-  async DelSession(@Body() token: string, @Req() req: Request, @Res() res: Response){
-    if(token === req.cookies[SESSION_COOKIE_NAME]){
-      res.cookie(SESSION_COOKIE_NAME, '',{
-        httpOnly: true,
-        sameSite: 'lax',
-      })
-    }
-    return await this.SessionService.DelSession(token)
+  @Get('delsession')
+  async DelSession(@Req() req: Request, @Res() res: Response){
+    const token = req.cookies[SESSION_COOKIE_NAME]
+    res.clearCookie(SESSION_COOKIE_NAME)
+    await this.SessionService.Exite(token)
   }
   
   @UseGuards(AuthGuard)
   @Post('finishallsession')
-  async FinishAllSession(body: DelAllSessionDto,@Res() res: Response){
+  async FinishAllSession(@Req() req: Request,@Res({passthrough: true}) res: Response){
+    const token = req.cookies[SESSION_COOKIE_NAME]
     res.cookie(SESSION_COOKIE_NAME, '',{
       httpOnly: true,
       sameSite: 'lax',
     })
-    return await this.SessionService.DelAllSession(body)
+    return await this.SessionService.ExiteFormAll(token)
   }
   
   @UseGuards(AuthGuard)
   @Get('autification')
   async Antification(@Req() req: Request){
-    const session = await this.SessionService.FindSession(req.cookies[SESSION_COOKIE_NAME])
-    return await this.usersService.GetUsesById(session)
+    const token = req.cookies[SESSION_COOKIE_NAME]
+    const userId = await this.SessionService.GetUserId(token)
+    const user = await this.usersService.GetUsesById(userId)
+    return user
+  }
+
+  @UseGuards(AuthGuard)
+  @Patch('updatepassword')
+  async UpdatePassword(@Body() body: PasswordDto, @Req() req: Request){
+    const token = req.cookies[SESSION_COOKIE_NAME]
+    await this.usersService.UpadePassword(body, token)
   }
 
 }

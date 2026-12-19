@@ -1,4 +1,7 @@
 @import "./pages/make-plan/make-plane.css";
+@import "./pages/personal-accout-page/main/personal-accout-page.css";
+@import "./pages/personal-accout-page/side-pannel/side-pannel.css";
+@import "./components/acceptpassword/accept-password.css";
 
 body{
     background-color: black;
