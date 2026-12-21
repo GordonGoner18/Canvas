@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import '../reg/reg.css'
+import '../reg-page/reg.css'
 import './login.css'
 import openeye from '../../img/eye-open.png'
 import closeeye from '../../img/eye-close.png'
@@ -7,7 +7,6 @@ import { useState } from "react";
 import { checkEmail, checkPassword} from "../../utils/validation";
 import { loginreqest } from "../../api/login-api";
 import type { User } from "../../interface/interfaces";
-import type { LoginInterface } from "../../interface/request.interface";
 
 export default function Login({ setUser }: { setUser: (value: User | null) => void}){
     const [showpassword, setShowpassword] = useState<boolean>(false)

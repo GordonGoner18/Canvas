@@ -1,7 +1,8 @@
 import type { CreateNote } from "../interface/notes.inteface";
-import type { DeleteResult, MakeNoteResult } from "../types/types";
+import type { Notes } from "../interface/interfaces";
+import type { ApiResult } from "../types/types";
 
-export async function createnote(data: CreateNote):Promise<MakeNoteResult>{
+export async function createnote(data: CreateNote):Promise<ApiResult<{ note: Notes }>>{
     try{
         const request = await fetch('http://localhost:3000/api/notes/createnote',{
             method: "POST",
@@ -22,7 +23,7 @@ export async function createnote(data: CreateNote):Promise<MakeNoteResult>{
     }
 }
 
-export async function editenote(updateinfo: CreateNote, id: number):Promise<MakeNoteResult> {
+export async function editenote(updateinfo: CreateNote, id: number):Promise<ApiResult<{ note: Notes }>> {
     const data = {
         title: updateinfo.title,
         text: updateinfo.text,
@@ -49,7 +50,7 @@ export async function editenote(updateinfo: CreateNote, id: number):Promise<Make
     }
 }
 
-export async function deletenote(id:number):Promise<DeleteResult>{
+export async function deletenote(id:number):Promise<ApiResult<{ id: number }>>{
     try{
         const reqest = await fetch("http://localhost:3000/api/notes/delete",{
             method: 'DELETE',

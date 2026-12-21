@@ -13,7 +13,11 @@ import { DelAllSessionDto } from './dto/cookie.dto.js';
 
 @Controller('api/')
 export class UsersController {
-  constructor(private readonly usersService: UsersService, private readonly RegEmailService: RegEmailService, private readonly SessionService: SessionService ) {}
+  constructor
+  (
+  private readonly usersService: UsersService,
+  private readonly RegEmailService: RegEmailService,
+  private readonly SessionService: SessionService ) {}
   
 
   @Post('reg-check-email')
@@ -22,22 +26,28 @@ export class UsersController {
   }
 
   @Post('login')
-  async Login(@Body() body: LoginDto, @Res({passthrough: true}) res: Response){
-    const user = await this.usersService.GetUser(body)
-    if(user.id){
-      const token = await this.SessionService.CreateSession(user.id)
+  async Login(@Body() body: LoginDto, @Res({passthrough: true}) res: Response, @Req() req: Request){
+    const userAgent = req.get('user-agent') ?? ''
+    const ip = req.ip ?? ''
+    const userold = await this.usersService.GetUser(body, '')
+    if(userold.id){
+      const token = await this.SessionService.CreateSession(userold.id, userAgent, ip)
+      const user = await this.usersService.GetUser(body, token)
       res.cookie(SESSION_COOKIE_NAME, token,{
         httpOnly: true,
         sameSite: 'lax',
         maxAge: SESSION_LIMIT_MS,
       })
-      const FullUser:Omit<FullUser, 'id'> = {
+      const FullUser:Omit<FullUser, 'id'> & {currentsession: number | undefined} = {
         name: user.name,
         email: user.email,
         regdate: user.regdate,
         note: user.note,
         plans: user.plans,
+        sessions: user.sessions,
         lastpasswordchange: user.lastpasswordchange,
+        currentsession: user.currentsession,
+        tostepauth: user.tostepauth,
       }
       return FullUser
     }else{
@@ -77,7 +87,7 @@ export class UsersController {
   async Antification(@Req() req: Request){
     const token = req.cookies[SESSION_COOKIE_NAME]
     const userId = await this.SessionService.GetUserId(token)
-    const user = await this.usersService.GetUsesById(userId)
+    const user = await this.usersService.GetUsesById(userId,token)
     return user
   }
 

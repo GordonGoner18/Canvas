@@ -1,7 +1,7 @@
-import type { PlanFroSend } from "../interface/interfaces"
-import type { MakePlanResult } from "../types/types"
+import type { PlanFroSend, Plans } from "../interface/interfaces"
+import type { ApiResult } from "../types/types"
 
-export async function makeplanreqest(plan:PlanFroSend):Promise<MakePlanResult>{
+export async function makeplanreqest(plan:PlanFroSend):Promise<ApiResult<{ plan: Plans }>>{
     const data:PlanFroSend = {
         until: plan.until,
         value:{
@@ -29,7 +29,7 @@ export async function makeplanreqest(plan:PlanFroSend):Promise<MakePlanResult>{
     }
 }
 
-export async function checkplan(id: number):Promise<MakePlanResult>{
+export async function checkplan(id: number):Promise<ApiResult<{ plan: Plans }>>{
     const data = {
         id: id
     }

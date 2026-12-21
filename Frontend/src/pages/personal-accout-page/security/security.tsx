@@ -1,12 +1,65 @@
-import { Link } from "react-router-dom"
+import { Link, useOutletContext } from "react-router-dom"
 import './security.css'
+import type { User } from "../../../interface/interfaces"
+import iosicon from '../../../img/os-ios.png'
+import androidicon from '../../../img/os-android.png'
+import macosicon from '../../../img/os-macos.png'
+import windowsicon from '../../../img/os-windows.png'
+import linuxicon from '../../../img/os-linux.png'
+import browser from '../../../img/browser.png'
+import time from '../../../img/clock.png'
+import locateicon from '../../../img/location.png'
+import { formatSesionTime } from "../../../utils/format-session-time"
+
+function getOsIcon(os: string | null): string | undefined {
+    switch (os?.trim().toLowerCase()) {
+        case 'macos':
+        case 'mac os':
+        case 'mac os x':
+        case 'darwin':
+            return macosicon
+        case 'windows':
+            return windowsicon
+        case 'linux':
+            return linuxicon
+        case 'android':
+            return androidicon
+        case 'ios':
+            return iosicon
+        default:
+            return undefined
+    }
+}
 
 export function SecurityPage() {
+    const {user} = useOutletContext<{user: User | null}>()
     return (
         <section className="account-security">
             <h1>Безопасность</h1>
             <Link to="../accept-password">Сменить пароль</Link>
-            
+            {user?.lastpasswordchange && <h2>Последная смена пароля была: {formatSesionTime(user.lastpasswordchange)}</h2>}
+            <label>Сессии</label>
+            {
+                user?.sessions ?
+                    user.sessions.map((session) => {
+                        const icon = getOsIcon(session.os)
+                        return (
+                            <button key={session.id} type="button">
+                                {icon && <img src={icon} alt="" width={24} height={24} />}
+                                <h3>{session.os || 'Неизвестная ОС'}</h3>
+                                <img src={browser} width={24} height={24} alt=""/>
+                                <h3>{session.browser || 'Неизвестный браузер'}</h3>
+                                <img src={locateicon} width={24} height={24} alt=""/>
+                                <h3>{session.city || 'Локация не определена'}</h3>
+                                <img src={time} width={24} height={24} alt=""/>
+                                <h3>Создана {formatSesionTime(session.created_date)}</h3>
+                                <img src={time} width={24} height={24} alt=""/>
+                                <h3>Истекает {formatSesionTime(session.expiresAt)}</h3>
+                                <h3 className={session.active ? 'active' : 'passive'}>{session.active ? 'Активна' : 'Не активна'}</h3>
+                            </button>
+                        )
+                    }) : <label>Сессий пока нет</label>
+            }
         </section>
     )
 }

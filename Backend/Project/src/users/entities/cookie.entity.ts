@@ -22,4 +22,8 @@ export class SessionEntity{
     active: boolean;
     @Column({nullable: true})
     browser: string;
+    @Column({nullable: true})
+    city: string;
+    @Column()
+    created_date: Date;
 }

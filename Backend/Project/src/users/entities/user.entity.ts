@@ -1,8 +1,7 @@
 import { Column, Entity, JoinColumn, OneToMany, PrimaryGeneratedColumn } from "typeorm";
-import { User} from "../../interfaces/interfaces.js";
 
 @Entity('Users')
-export class Users implements User {
+export class Users {
     @Column()
     @PrimaryGeneratedColumn()
     id: number;
@@ -16,6 +15,8 @@ export class Users implements User {
     regdate: Date;
     @Column({nullable: true})
     lastpasswordchange: Date;
+    @Column({default: false})
+    tostepauth: boolean;
 }
 
 

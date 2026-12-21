@@ -12,12 +12,11 @@ export class AuthGuard implements CanActivate{
             throw new UnauthorizedException()
         else{
             const session = await this.SessionService.FindSession(token)
-            if(session === false) throw new NotFoundException()
-            else if(new Date(session[0].expiresAt).getTime() <= Date.now()) {
+            if(new Date(session.expiresAt).getTime() <= Date.now()) {
                 await this.SessionService.Exite(token)
                 throw new BadRequestException('сессия просрочена')
             }
-            else if(!session[0].active) throw new ConflictException('сессия не активна')
+            else if(!session.active) throw new ConflictException('сессия не активна')
         }
         return true
     }

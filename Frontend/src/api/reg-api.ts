@@ -29,7 +29,7 @@ export async function regreqest (name: string, email: string, password: string):
 
 }
 
-export async function reqsendemial(email: string): Promise<RegResult>{
+export async function reqsendemial(email: string): Promise<Omit<RegResult, 'user'>>{
     const data = {
         email: email,
     }
@@ -54,12 +54,10 @@ export async function reqsendemial(email: string): Promise<RegResult>{
 
 }
 
-export async function checkcodeforreg(code: string, email: string,name: string,password: string): Promise<RegResult>{
+// Сейчас не вызывается во фронтенде.
+export async function checkcodeforreg(code: string): Promise<RegResult>{
     const data = {
-        email: email,
         code: code,
-        name: name,
-        password: password,
     }
 
     try{
@@ -68,13 +66,14 @@ export async function checkcodeforreg(code: string, email: string,name: string,p
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify(data)
+            credentials: 'include',
+            body: JSON.stringify(data),
         })
-    
+        const parsed = await reqest.json()
         if(reqest.ok){
-            return {status: true}   
+            return {status: true, user: parsed}   
         }else{
-            return {status: false, reason: await reqest.json().then(({message})=>message)}
+            return {status: false, reason: parsed.message}
         }
         
     }catch(err: any){
@@ -83,36 +82,4 @@ export async function checkcodeforreg(code: string, email: string,name: string,p
     }
     
 }
-
-export async function checkcode(code: string, purpose: string, email: string, password: string, name: string): Promise<RegResult>{
-    const data = {
-        code: code,
-        email: email,
-        purpose: purpose,
-        name: name,
-        password: password,
-    }
-
-    try{
-        const reqest = await fetch(`http://localhost:3000/api/email/checkcodeforreg`,{
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(data)
-        })
-    
-        if(reqest.ok){
-            return {status: true}   
-        }else{
-            return {status: false, reason: await reqest.json().then(({message})=>message)}
-        }
-        
-    }catch(err: any){
-        console.log(err)
-        return {status: false, reason: err.toString()}
-    }
-    
-}
-
 

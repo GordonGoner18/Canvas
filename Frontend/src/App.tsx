@@ -1,8 +1,8 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import Guest from "./pages/guest-page/guest-page";
 import Layout from "./layout/header-layout/layout";
-import Reg from "./components/reg/reg";
-import Login from "./components/login/login";
+import Reg from "./pages/reg-page/reg";
+import Login from "./pages/login-page/login";
 import Checkcode from "./components/checkcode/checkcode";
 import { useEffect, useState } from "react";
 import Home from "./pages/home-page/home-page";
@@ -24,15 +24,6 @@ import { StatisticsPage } from "./pages/personal-accout-page/statistics/statisti
 import ChangePassword from "./pages/chage-password-page/chage-password-page";
 
 export default function App(){
-
-  interface preUser {
-    email: string;
-    name: string;
-    password: string;
-  }
-
-
-  const [preuser, setPreuser] = useState<preUser | null>(null)
   const [user, setUser] = useState<User | null>(null)
   const [succesmassage, setSuccesmassage] = useState<SuccesMessage | null >(null)
 
@@ -62,10 +53,13 @@ export default function App(){
           <Route index element={user !== null ? <Navigate to={'/'}/> : < Login setUser={setUser}/>}/>
         </Route>
         <Route path="/reg" element={<Layout user={user}/>}>
-          <Route index element={<Reg setPreuser={setPreuser}/>}/>
+          <Route index element={user !== null ? <Reg/> : <Navigate to='/' replace/>}/>
         </Route>
-        <Route path="/regemailcode" element={<Layout user={user}/>}>
-          <Route index element={preuser !== null ? <Checkcode setSuccesmassage={setSuccesmassage} preuser={preuser} setPreuser={setPreuser} purpose={{purpose: 'reg'}}/> : <Navigate to={'/reg'} replace/>}/>
+        <Route path="/checkcode" element={<Layout user={user}/>}>
+          <Route path="reg" element={
+            user !== null ? <Navigate to='/' replace/> : <Checkcode to='/login' callback={setUser} checkfunction={che} />
+          }/>
+          <Route/>
         </Route>
         <Route path="*" element={<Notfound/>}/> 
         <Route path="/success-massage" element={<Layout user={user}/>}>

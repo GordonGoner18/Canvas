@@ -1,6 +1,7 @@
-import type { AuntificationResult, UpadateUser } from "../types/types"
+import type { User } from "../interface/interfaces"
+import type { ApiResult } from "../types/types"
 
-export async function AuntificationRequest():Promise<AuntificationResult>{
+export async function AuntificationRequest():Promise<ApiResult<{ user: User | null }>>{
     try{
         const request = await fetch('http://localhost:3000/api/autification',{
             method: "GET",
@@ -20,7 +21,8 @@ export async function AuntificationRequest():Promise<AuntificationResult>{
     }
 }
 
-export async function EditeName(name: string):Promise<UpadateUser>{
+// Сейчас не вызывается во фронтенде.
+export async function EditeName(name: string):Promise<ApiResult<{ user: User | null }>>{
     try{
         const request = await fetch('http://localhost:3000/api/user/editename',{
             method: 'PATCH',
@@ -41,7 +43,8 @@ export async function EditeName(name: string):Promise<UpadateUser>{
     }
 }
 
-export async function EditeEmial(email: string):Promise<UpadateUser>{
+// Сейчас не вызывается во фронтенде.
+export async function EditeEmial(email: string):Promise<ApiResult<{ user: User | null }>>{
     try{
         const request = await fetch('http://localhost:3000/api/user/editename',{
             method: 'PATCH',

@@ -1,20 +1,23 @@
 import { useState } from "react"
-import type { PreUser, StateForCheckCode } from "../../types/types"
-import { checkcodeforreg } from "../../api/reg-api"
+import type { ApiResult } from "../../types/types"
 import { Link, useNavigate } from "react-router-dom"
-import '../reg/reg.css'
+import '../../pages/reg-page/reg.css'
 import './checkcode.css'
-import type { preUser, SuccesMessage } from "../../interface/interfaces"
 
 interface Props{
-    purpose: StateForCheckCode;
-    preuser: PreUser;
-    setPreuser: (value:preUser | null) => void 
-    setSuccesmassage: (value:SuccesMessage | null) => void
+    to: string;
+    checkfunction: (code: string) => Promise<ApiResult<{ data?: unknown }>>;
+    callback?: (value: any) => void
 }   
 
-export default function Checkcode({purpose, preuser, setPreuser, setSuccesmassage}: Props){
-    const [code, Setcode] = useState('')
+function checkcode(code: string){
+    if (code.length !== 6) return 'Введите код из 6 символов'    
+    else if(Number(code)) return 'Код состоит из чисел'
+    else return true
+}
+
+export default function Checkcode({to, checkfunction, callback}: Props){
+    const [code, Setcode] = useState<string>('')
     const [errormessage, setErrormessage] = useState('')
     const navigate = useNavigate()
 
@@ -33,38 +36,26 @@ export default function Checkcode({purpose, preuser, setPreuser, setSuccesmassag
                 aria-invalid={Boolean(errormessage)}
                 aria-describedby={errormessage ? "checkcode-error" : undefined}
             />
-            {errormessage && (
-                <p id="checkcode-error" className="error-message" role="alert">{errormessage}</p>
-            )}
+            <p id="checkcode-error" className="error-message" role="alert">{errormessage}</p>
             <div className="checkcode-actions">
                 <Link to="/reg" className="checkcode-back">Назад</Link>
                 <button
                     type="button"
                     className="reg-submit"
-                    onClick={() => {
-                        if (code.length === 6) {    
-                            if(Number(code)){
-                                checkcodeforreg(code,preuser.email,preuser.name,preuser.password)
-                                    .then((res) => {
-                                        console.log(code, purpose.purpose, preuser.email, preuser.name, preuser.password)
-                                        if (res.status === true) {
-                                            setPreuser(null)
-                                            switch(purpose.purpose){
-                                                case 'reg': setSuccesmassage({forthat: 'Вы успешно зарегистрировались', to: 'login'})
-                                            }
-                                            navigate('/success-massage')
-                                        } else  {
-                                            setErrormessage(res.reason)
-                                        }
-                                    })
-                                    .catch((err) => setErrormessage(err))
+                    onClick={ async () =>
+                        {
+                            const check = checkcode(code)
+                            if(check === true){
+                                const request = await checkfunction(code)
+                                if(request.status) {
+                                    callback?.(request.data)
+                                    navigate(to)
+                                }else setErrormessage(String(request.reason))
                             }else{
-                                setErrormessage('Код состоит из чисел')
+                                setErrormessage(check)
                             }
-                        } else {
-                            setErrormessage('Введите код из 6 символов')
                         }
-                    }}
+                    }
                 >
                     Продолжить
                 </button>

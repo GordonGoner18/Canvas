@@ -1,8 +1,8 @@
 import type { User } from "../interface/interfaces"
 import type { LoginInterface } from "../interface/request.interface"
-import type { LoginResult } from "../types/types"
+import type { ApiResult } from "../types/types"
 
-export async function loginreqest (value: LoginInterface): Promise<LoginResult>{
+export async function loginreqest (value: LoginInterface): Promise<ApiResult<{ user: User | null }, { reason: string }>>{
     try{
         const reqest = await fetch('http://localhost:3000/api/login', {
             method: 'POST',

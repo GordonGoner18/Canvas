@@ -44,8 +44,22 @@ export interface User{
     name: string;
     email: string;
     regdate: Date;
+    lastpasswordchange: null | string;
+    tostepauth: boolean;
     note: Notes[] | [];
     plans: Plans[] | [];
+    sessions: sessions[] | [];
+    currentsession: number;
+}
+
+export interface sessions{
+    id: number;
+    active: boolean;
+    os: string | null
+    browser: string | null;
+    city: string | null;
+    created_date: string;
+    expiresAt: string;
 }
 
 export interface PlanFroSend{

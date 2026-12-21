@@ -5,14 +5,8 @@ import closeeye from '../../img/eye-close.png'
 import { useState } from "react";
 import { checkEmail, checkPassword, checkName } from "../../utils/validation";
 import { reqsendemial } from "../../api/reg-api";
-import type { preUser } from "../../interface/interfaces";
 
-
-interface Props {
-    setPreuser: ({email, name, password}: preUser) => void;
-}
-
-export default function Reg({setPreuser} : Props){
+export default function Reg(){
     const [showpassword, setShowpassword] = useState<boolean>(false)
     const [errormessage, setErrormessage] = useState<string>('')
     const [name, setName] = useState<string>('')
@@ -38,14 +32,12 @@ export default function Reg({setPreuser} : Props){
             setErrormessage('')
             const reqest = await reqsendemial(email)
             if(reqest.status){
-                setPreuser({email: email, name: name, password: password})
                 navigate('/regemailcode')
             }else{
                 setErrormessage(reqest.reason)
             }
         }
     }
-
 
     return(
         <div className="Reg-body">
@@ -59,7 +51,12 @@ export default function Reg({setPreuser} : Props){
             <label>Введите почту</label>
             <input placeholder="введите вашу почту" value={email} onChange={(e) => setEmail(e.target.value)}></input>
             <label>Введите пароль</label>
-            <div className="reg-password"><input placeholder="введите ваш пароль" type={showpassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)}></input><button onClick={()=>setShowpassword(showpassword ? false : true)} className="passowrd-toggle" aria-label={showpassword ? "Скрыть пароль" : "Показать пароль"}><img src={showpassword ? openeye : closeeye} alt=""></img></button></div>
+            <div className="reg-password">
+                <input placeholder="введите ваш пароль" type={showpassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)}></input>
+                <button onClick={()=>setShowpassword(showpassword ? false : true)} className="passowrd-toggle" aria-label={showpassword ? "Скрыть пароль" : "Показать пароль"}>
+                    <img src={showpassword ? openeye : closeeye} alt=""></img>
+                </button>
+            </div>
             <label>Повторите пароль</label>
             <input placeholder="повторите ваш пароль" type={showpassword ? "text" : "password"} value={repeat} onChange={(e) => setRepeat(e.target.value)}></input>
             {errormessage && <label className="error-message">{errormessage}</label>}

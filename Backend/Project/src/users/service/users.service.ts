@@ -6,7 +6,7 @@ import { CreateUserDto } from '../dto/create-user.dto.js';
 import bcrypt from 'bcrypt';
 import { EmailDto } from '../dto/finduserbyemail.js';
 import { LoginDto, PasswordDto } from '../dto/logindto.js';
-import { FullUser, Notes, Plans } from '../../interfaces/interfaces.js';
+import { FullUser, Notes, Plans, sessions } from '../../interfaces/interfaces.js';
 import { PlansEntity } from '../../plans/entities/plan.entity.js';
 import { NotesEntity } from '../../notes/entities/note.entity.js';
 import { SessionEntity } from '../entities/cookie.entity.js';
@@ -35,11 +35,12 @@ export class UsersService {
         return user
     }
     
-    async GetUser(body: LoginDto){
+    async GetUser(body: LoginDto, token: string){
         const user = await this.UserRepository.query('SELECT * FROM "Users" WHERE email = $1',[body.email])
         if(user[0]){
             const plans: PlansEntity[] = await this.PlansRepository.query('SELECT * FROM "Plans" WHERE "userId" = $1',[user[0].id])
             const notes:NotesEntity[] = await this.NotesRepository.query('SELECT * FROM "Notes" WHERE "userId" = $1',[user[0].id])
+            const sessions:SessionEntity[] = await this.AuthSesson.query('SELECT * FROM "SessionCookie" WHERE "userId" = $1',[user[0].id])
             const processpalns:Plans[] = plans.map((plan)=>({
                 plandate: plan.plandate,
                 until: plan.until, 
@@ -60,15 +61,27 @@ export class UsersService {
                 },
                 id: note.id
             }))
+            const processsession: sessions[] | [] = sessions.length > 0 ? sessions.map((session)=>({
+                id: session.id,
+                active: session.active,
+                os: session.os,
+                browser: session.browser,
+                city: session.city,
+                expiresAt: session.expiresAt,
+                created_date: session.created_date,
+            })) : []
             if(await bcrypt.compare(body.password, user[0].password)){
-                const FullUser:FullUser = {
+                const FullUser:FullUser & {currentsession: number | undefined} = {
                     id: user[0].id,
                     name: user[0].name,
                     email: user[0].email,
                     regdate: user[0].regdate,
+                    lastpasswordchange: user[0].lastpasswordchange,
                     note: processnote,
                     plans: processpalns,
-                    lastpasswordchange: user[0].lastpasswordchange,
+                    sessions: processsession,
+                    currentsession: sessions.find((elemet) => elemet.token === token)?.id,
+                    tostepauth: user[0].tostepauth,
                 }
                 return FullUser
             }else{
@@ -80,11 +93,12 @@ export class UsersService {
     }
     
     
-    async GetUsesById(id: number){
+    async GetUsesById(id: number, token: string){
         const user = await this.UserRepository.query('SELECT * FROM "Users" WHERE id = $1',[id])
         if(user[0]){
             const plans: PlansEntity[] = await this.PlansRepository.query('SELECT * FROM "Plans" WHERE "userId" = $1',[user[0].id])
             const notes:NotesEntity[] = await this.NotesRepository.query('SELECT * FROM "Notes" WHERE "userId" = $1',[user[0].id])
+            const sessions:SessionEntity[] = await this.AuthSesson.query('SELECT * FROM "SessionCookie" WHERE "userId" = $1',[user[0].id])
             const processpalns:Plans[] | [] = plans.length > 0 ? plans.map((plan)=>({
                 plandate: plan.plandate,
                 until: plan.until, 
@@ -105,13 +119,25 @@ export class UsersService {
                 },
                 id: note.id
             })) : []
-            const FullUser: Omit<FullUser, 'id'> = {
+            const processsession: sessions[] | [] = sessions.length > 0 ? sessions.map((session)=>({
+                id: session.id,
+                active: session.active,
+                os: session.os,
+                browser: session.browser,
+                city: session.city,
+                expiresAt: session.expiresAt,
+                created_date: session.created_date,
+            })) : []
+            const FullUser: Omit<FullUser, 'id'> & {currentsession: number | undefined} = {
                 name: user[0].name,
                 email: user[0].email,
                 regdate: user[0].regdate,
+                lastpasswordchange: user[0].lastpasswordchange,
                 note: processnote,
                 plans: processpalns,
-                lastpasswordchange: user[0].lastpasswordchange,
+                sessions: processsession,
+                currentsession: sessions.find((elemet) => elemet.token === token)?.id ?? undefined,
+                tostepauth: user[0].tostepauth,
             }
             return FullUser
         }else{
@@ -130,7 +156,7 @@ export class UsersService {
             }else throw new NotFoundException('пользователь не найден')
         }else throw new NotFoundException('сессия не найдена')
     }
-
+    
     async UpadePassword(body: PasswordDto, token: string){
         const userId = await this.AuthSesson.query('SELECT "userId" FROM "SessionCookie" WHERE token = $1',[token])
         const hash = await bcrypt.hash(body.password, 10)
