@@ -2,7 +2,7 @@ import { useState } from "react"
 import type { Plans, User } from "../../interface/interfaces"
 import './plans-page.css'
 import { useNavigate } from "react-router-dom"
-import { checkplan } from "../../api/plans-api"
+import { requestCheckPlan } from "../../api/plans-api"
 import { UpadatePalnCheck } from "../../hooks/updatepalns"
 import { formatPlanTime } from "../../utils/format-plan-time"
 
@@ -28,7 +28,7 @@ export default function Plans({user, setUser}: Props){
                                 <div>
                                     <label className={plan.checked ? "sriked" : "normal"}>{plan.value.title.length >= 20 ? `${plan.value.title.slice(0, 20)}...` : plan.value.title}</label>
                                     <input checked={plan.checked ? true : false} type="checkbox" onChange={async()=>{
-                                    const request = await checkplan(plan.id)
+                                    const request = await requestCheckPlan(plan.id)
                                     if(request.status){
                                         UpadatePalnCheck(setUser,user,request.plan,i)
                                         console.log(index)  

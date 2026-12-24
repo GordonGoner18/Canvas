@@ -1,6 +1,7 @@
-import type { RegResult } from "../types/types"
+import type { User } from "../interface/interfaces"
+import type { ApiResult } from "../types/types"
 
-export async function regreqest (name: string, email: string, password: string): Promise<RegResult>{
+export async function requestReg (name: string, email: string, password: string): Promise<ApiResult>{
     const data = {
         name: name,
         email: email,
@@ -29,7 +30,7 @@ export async function regreqest (name: string, email: string, password: string):
 
 }
 
-export async function reqsendemial(email: string): Promise<Omit<RegResult, 'user'>>{
+export async function requestSendRegEmail(email: string): Promise<ApiResult>{
     const data = {
         email: email,
     }
@@ -49,13 +50,13 @@ export async function reqsendemial(email: string): Promise<Omit<RegResult, 'user
         
     }catch(err: any){
         console.log(err)
-        return {status: false, reason: err.toString()}
+        return {status: false, reason: err}
     }
 
 }
 
 // Сейчас не вызывается во фронтенде.
-export async function checkcodeforreg(code: string): Promise<RegResult>{
+export async function requestCheckRegCode(code: string): Promise<ApiResult<{user: User}>>{
     const data = {
         code: code,
     }

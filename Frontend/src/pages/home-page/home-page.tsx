@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import type { User } from "../../interface/interfaces";
 import "./home-page.css";
-import { checkplan } from "../../api/plans-api";
+import { requestCheckPlan } from "../../api/plans-api";
 import { UpadatePalnCheck } from "../../hooks/updatepalns";
 import { formatPlanTime } from "../../utils/format-plan-time";
 import { hellotime } from "../../utils/hellotime";
@@ -27,7 +27,7 @@ export default function Home({user, setUser}:Props){
                         <div className="recently-palans">
                             <div>
                                 <label className={!plan.checked ? 'normal' : 'sriked'}>{plan.value.title}</label><input checked={plan.checked ? true : false} type="checkbox" onChange={async()=>{
-                                    const request = await checkplan(plan.id)
+                                    const request = await requestCheckPlan(plan.id)
                                     if(request.status){
                                         const index = user.plans.findIndex((prev)=>prev.id === plan.id)
                                         UpadatePalnCheck(setUser,user,request.plan,index)

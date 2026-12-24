@@ -2,7 +2,7 @@ import type { User } from "../interface/interfaces"
 import type { LoginInterface } from "../interface/request.interface"
 import type { ApiResult } from "../types/types"
 
-export async function loginreqest (value: LoginInterface): Promise<ApiResult<{ user: User | null }, { reason: string }>>{
+export async function requestLogin (value: LoginInterface): Promise<ApiResult<{ user: User | null }, { reason: string }>>{
     try{
         const reqest = await fetch('http://localhost:3000/api/login', {
             method: 'POST',
@@ -25,7 +25,7 @@ export async function loginreqest (value: LoginInterface): Promise<ApiResult<{ u
     
 }
 
-export async function LogOut(){
+export async function requestLogout(){
     try{
         const reqest = await fetch('http://localhost:3000/api/logout',{
             method: 'GET',

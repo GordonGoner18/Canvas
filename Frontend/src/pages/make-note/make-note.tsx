@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { User } from '../../interface/interfaces'
 import './make-note.css'
-import { createnote } from '../../api/notes-api';
+import { requestCreateNote } from '../../api/notes-api';
 import { useNavigate } from 'react-router-dom';
 
 interface Props{
@@ -36,7 +36,7 @@ export default function MakeNote({user, setUser}: Props){
             <button onClick={async ()=>{
                 if(checkfelds() === true){
                     setError('')
-                    const reqest = await createnote({text, title, name})
+                    const reqest = await requestCreateNote({text, title, name})
                     if(reqest.status){
                         setUser(
                             {

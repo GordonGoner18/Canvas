@@ -3,7 +3,7 @@ import './chage-password-page.css'
 import closeeye from '../../img/eye-close.png'
 import openeye from '../../img/eye-open.png'
 import { checkPassword } from '../../utils/validation'
-import { setnewpassordRequest } from '../../api/personnl-account-api'
+import { requestUpdatePassword } from '../../api/personnl-account-api'
 import { useNavigate } from 'react-router-dom'
 
 export default function ChangePassword(){
@@ -38,7 +38,7 @@ export default function ChangePassword(){
             onClick={
                 async ()=>{
                     if(checkPassword(passowrd, reapedpassowrd) === true){
-                        const request = await setnewpassordRequest(passowrd)
+                        const request = await requestUpdatePassword(passowrd)
                         if(request.status){
                             navigate('/')
                         }else setError(String(request.reason))

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import './header.css'
-import { LogOut } from "../../api/login-api";
+import { requestLogout } from "../../api/login-api";
 import type { User } from "../../interface/interfaces";
 
 interface Props{
@@ -16,7 +16,7 @@ export default function Header({user}: Props) {
                 <Link to="/personal-account">Профиль</Link>
                 <Link to="/notes">Заметки</Link>
                 <Link to="/plans">Планы</Link>
-                <Link to="/login" onClick={user ? ()=>{LogOut()} : () => {}}>{user ? 'Выход' : 'Вход'}</Link>
+                <Link to="/login" onClick={user ? ()=>{requestLogout()} : () => {}}>{user ? 'Выход' : 'Вход'}</Link>
             </nav>
         </header>
     )

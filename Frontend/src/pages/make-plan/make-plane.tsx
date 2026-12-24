@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { makeplanreqest } from '../../api/plans-api'
+import { requestCreatePlan } from '../../api/plans-api'
 import './make-plane.css'
 import type { PlanFroSend, User } from '../../interface/interfaces'
 import { useNavigate } from 'react-router-dom'
@@ -66,7 +66,7 @@ export default function MakePlane({ setUser, user }: Props){
                 if(checkdata() === true){
                     setErrormessage('')
                     console.log(plan)
-                    makeplanreqest(plan).then((res)=>{
+                    requestCreatePlan(plan).then((res)=>{
                         if(res.status){
                             setUser(
                                 {

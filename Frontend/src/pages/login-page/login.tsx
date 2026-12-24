@@ -5,7 +5,7 @@ import openeye from '../../img/eye-open.png'
 import closeeye from '../../img/eye-close.png'
 import { useState } from "react";
 import { checkEmail, checkPassword} from "../../utils/validation";
-import { loginreqest } from "../../api/login-api";
+import { requestLogin } from "../../api/login-api";
 import type { User } from "../../interface/interfaces";
 
 export default function Login({ setUser }: { setUser: (value: User | null) => void}){
@@ -25,7 +25,7 @@ export default function Login({ setUser }: { setUser: (value: User | null) => vo
             return false
         }else{
             setErrormessage('')
-            const reqest = await loginreqest({email: email, password: password})
+            const reqest = await requestLogin({email: email, password: password})
             if(reqest.status){
                 setUser(reqest.user)
                 console.log(reqest.user)

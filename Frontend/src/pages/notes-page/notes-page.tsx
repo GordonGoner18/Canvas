@@ -4,7 +4,7 @@ import { formatNoteTime } from '../../utils/format-note-time';
 import editepng from "../../img/edite.png"
 import trash from "../../img/trash-can.png"
 import './note-page.css'
-import { deletenote, editenote } from '../../api/notes-api';
+import { requestDeleteNote, requestEditNote } from '../../api/notes-api';
 import { UpadateNotes } from '../../hooks/notes.updates';
 import { useNavigate } from 'react-router-dom';
 
@@ -56,7 +56,7 @@ export function NotesPage({user, setUser}:Props){
                         }} readOnly={isReadOnly} />
                         <button><img src={editepng} alt='edite' onClick={()=>{setIsReadOnly(!isReadOnly)}}></img></button>
                         <button><img src={trash} alt='delete' onClick={async ()=>{
-                            const request = await deletenote(user.note[index].id)
+                            const request = await requestDeleteNote(user.note[index].id)
                             if(request.status){
                                 const updatednote = [...user.note]
                                 updatednote.splice(index, 1)
@@ -92,7 +92,7 @@ export function NotesPage({user, setUser}:Props){
                         )
                     }} readOnly={isReadOnly} />
                     {!isReadOnly ? <button onClick={async () => {
-                        const reqest = await editenote({title: user.note[index].value.title, text: user.note[index].value.text, name: user.note[index].value.name}, user.note[index].id)
+                        const reqest = await requestEditNote({title: user.note[index].value.title, text: user.note[index].value.text, name: user.note[index].value.name}, user.note[index].id)
                         if(reqest.status){
                             UpadateNotes(setUser, user, reqest.note, index)
                         }else{

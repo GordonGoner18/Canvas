@@ -4,7 +4,7 @@ import openeye from '../../img/eye-open.png'
 import closeeye from '../../img/eye-close.png'
 import { useState } from "react";
 import { checkEmail, checkPassword, checkName } from "../../utils/validation";
-import { reqsendemial } from "../../api/reg-api";
+import { requestSendRegEmail } from "../../api/reg-api";
 
 export default function Reg(){
     const [showpassword, setShowpassword] = useState<boolean>(false)
@@ -30,11 +30,11 @@ export default function Reg(){
             return false
         }else{
             setErrormessage('')
-            const reqest = await reqsendemial(email)
+            const reqest = await requestSendRegEmail(email)
             if(reqest.status){
                 navigate('/regemailcode')
             }else{
-                setErrormessage(reqest.reason)
+                setErrormessage(String(reqest.reason))
             }
         }
     }

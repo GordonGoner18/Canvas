@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Guest from "./pages/guest-page/guest-page";
 import Layout from "./layout/header-layout/layout";
 import Reg from "./pages/reg-page/reg";
@@ -8,8 +8,7 @@ import { useEffect, useState } from "react";
 import Home from "./pages/home-page/home-page";
 import type { User, SuccesMessage } from "./interface/interfaces";
 import Notfound from "./pages/notfound-page/notfound-page";
-import SuccesMassage from "./components/success-message/succes-massage";
-import { AuntificationRequest } from "./api/user-api";
+import { requestCurrentUser } from "./api/user-api";
 import Plans from './pages/plans-page/plans-page'
 import MakePlane from "./pages/make-plan/make-plane";
 import MakeNote from "./pages/make-note/make-note";
@@ -22,15 +21,16 @@ import { PersonalDataPage } from "./pages/personal-accout-page/data/data";
 import { OtherSettingsPage } from "./pages/personal-accout-page/other/other";
 import { StatisticsPage } from "./pages/personal-accout-page/statistics/statistics";
 import ChangePassword from "./pages/chage-password-page/chage-password-page";
+import { requestCheckRegCode } from "./api/reg-api";
+import { requestSendMailSwithToStepAuth } from "./api/personnl-account-api";
 
 export default function App(){
   const [user, setUser] = useState<User | null>(null)
-  const [succesmassage, setSuccesmassage] = useState<SuccesMessage | null >(null)
 
   useEffect(()=>{
     const auntefication = async () => {
       try{
-        const getuser = await AuntificationRequest()
+        const getuser = await requestCurrentUser()
         if(getuser.status){
           setUser(getuser.user)
           console.log(getuser.user)
@@ -57,14 +57,27 @@ export default function App(){
         </Route>
         <Route path="/checkcode" element={<Layout user={user}/>}>
           <Route path="reg" element={
-            user !== null ? <Navigate to='/' replace/> : <Checkcode to='/login' callback={setUser} checkfunction={che} />
+            user !== null ?
+            <Navigate
+            to='/' replace/> : 
+            <Checkcode<{user: User}>
+            to='/login'
+            callback={setUser}
+            checkfunction={requestCheckRegCode}
+            />
           }/>
-          <Route/>
+          <Route path="tostepauth"element={
+            user !== null ?
+            <Navigate to='/reg' replace/> : 
+            <Checkcode
+            to='/personal-account/security'
+            callback={setUser}
+            checkfunction={requestSendMailSwithToStepAuth}
+            />
+          }/>
+        <Route/>
         </Route>
         <Route path="*" element={<Notfound/>}/> 
-        <Route path="/success-massage" element={<Layout user={user}/>}>
-          <Route element={succesmassage !== null ?<SuccesMassage purpose={succesmassage}/> : <Navigate to={'/'}/>}/>
-        </Route>
         <Route path="/plans" element={<Layout user={user}/>}>
           <Route index element={user !== null ? <Plans user={user} setUser={setUser}/> : <Login setUser={setUser}/>}/>
         </Route>

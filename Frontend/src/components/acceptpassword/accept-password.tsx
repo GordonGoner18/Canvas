@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { User } from "../../interface/interfaces"
-import { editPasswordRequest } from "../../api/personnl-account-api";
+import { requestStartPasswordChange } from "../../api/personnl-account-api";
 import closeeye from '../../img/eye-close.png'
 import openeye from '../../img/eye-open.png'
 import { useNavigate } from "react-router-dom";
@@ -40,7 +40,7 @@ export function AcceptPassword({user}:Props){
             <p className="error">{error}</p>
             <button onClick={async()=>{
                 setError('')
-                const request = await editPasswordRequest(password)
+                const request = await requestStartPasswordChange(password)
                 if(request.status){
                     navigate('/personal-account/change-password')
                 }

@@ -1,4 +1,4 @@
-import { Link, useOutletContext } from "react-router-dom"
+import { Link, useNavigate, useOutletContext } from "react-router-dom"
 import './security.css'
 import type { User } from "../../../interface/interfaces"
 import iosicon from '../../../img/os-ios.png'
@@ -10,6 +10,7 @@ import browser from '../../../img/browser.png'
 import time from '../../../img/clock.png'
 import locateicon from '../../../img/location.png'
 import { formatSesionTime } from "../../../utils/format-session-time"
+import { requestSendMailSwithToStepAuth } from "../../../api/personnl-account-api"
 
 function getOsIcon(os: string | null): string | undefined {
     switch (os?.trim().toLowerCase()) {
@@ -33,11 +34,24 @@ function getOsIcon(os: string | null): string | undefined {
 
 export function SecurityPage() {
     const {user} = useOutletContext<{user: User | null}>()
+    const navigate = useNavigate()
+
     return (
         <section className="account-security">
             <h1>Безопасность</h1>
             <Link to="../accept-password">Сменить пароль</Link>
             {user?.lastpasswordchange && <h2>Последная смена пароля была: {formatSesionTime(user.lastpasswordchange)}</h2>}
+            <h2>Двухэтапная аутентификация</h2>
+            <label className="tumbler">
+                <span className="circle"></span>
+                <input
+                    type="checkbox"
+                    onChange={async ()=> {
+                        const reqest = await requestSendMailSwithToStepAuth()
+                        if(reqest.status) navigate('/checkcode/tostepauth')
+                    }}
+                ></input>
+            </label>
             <label>Сессии</label>
             {
                 user?.sessions ?

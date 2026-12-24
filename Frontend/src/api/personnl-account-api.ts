@@ -1,6 +1,7 @@
+import type { User } from "../interface/interfaces";
 import type { ApiResult } from "../types/types";
 
-export async function editPasswordRequest(password: string):Promise<ApiResult>{
+export async function requestStartPasswordChange(password: string):Promise<ApiResult>{
     try{
         const request = await fetch('http://localhost:3000/api/email/sendcodeforedite',{
             method: "POST",
@@ -20,7 +21,7 @@ export async function editPasswordRequest(password: string):Promise<ApiResult>{
 
 
 // Сейчас не вызывается во фронтенде.
-export async function delSessionRequest():Promise<ApiResult>{
+export async function requestDeleteEditSession():Promise<ApiResult>{
     try{
         const request = await fetch('http://localhost:3000/api/email/deleditesession',{
             method: "GET",
@@ -38,7 +39,7 @@ export async function delSessionRequest():Promise<ApiResult>{
 }
 
 // Сейчас не вызывается во фронтенде.
-export async function checkCodeRequest(code: string):Promise<ApiResult>{
+export async function requestCheckEditCode(code: string):Promise<ApiResult>{
     try{
         const request = await fetch('http://localhost:3000/api/email/checkcodeforedite',{
             method: "POST",
@@ -56,7 +57,7 @@ export async function checkCodeRequest(code: string):Promise<ApiResult>{
     }
 }
 
-export async function setnewpassordRequest(password: string):Promise<ApiResult>{
+export async function requestUpdatePassword(password: string):Promise<ApiResult>{
     try{
         const request = await fetch('http://localhost:3000/api/updatepassword',{
             method: "PATCH",
@@ -73,3 +74,21 @@ export async function setnewpassordRequest(password: string):Promise<ApiResult>{
         return {status: false, reason: String(err)}
     }
 }
+
+export async function requestSendMailSwithToStepAuth():Promise<ApiResult>{
+    try{
+        const request = await fetch('http://localhost:3000/api/swithtostepauth',{
+            method: "GET",
+            headers: {
+                "Content-Type":"application/json"
+            },
+            credentials: 'include',
+        })
+        if(request.ok) return {status: true}
+        else return {status: false, reason: await request.json().then(({message})=>message)}
+    }catch(err){
+        console.log(err)
+        return {status: false, reason: String(err)}
+    }
+}
+

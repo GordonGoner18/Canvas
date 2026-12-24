@@ -2,7 +2,7 @@ import type { CreateNote } from "../interface/notes.inteface";
 import type { Notes } from "../interface/interfaces";
 import type { ApiResult } from "../types/types";
 
-export async function createnote(data: CreateNote):Promise<ApiResult<{ note: Notes }>>{
+export async function requestCreateNote(data: CreateNote):Promise<ApiResult<{ note: Notes }>>{
     try{
         const request = await fetch('http://localhost:3000/api/notes/createnote',{
             method: "POST",
@@ -23,7 +23,7 @@ export async function createnote(data: CreateNote):Promise<ApiResult<{ note: Not
     }
 }
 
-export async function editenote(updateinfo: CreateNote, id: number):Promise<ApiResult<{ note: Notes }>> {
+export async function requestEditNote(updateinfo: CreateNote, id: number):Promise<ApiResult<{ note: Notes }>> {
     const data = {
         title: updateinfo.title,
         text: updateinfo.text,
@@ -50,7 +50,7 @@ export async function editenote(updateinfo: CreateNote, id: number):Promise<ApiR
     }
 }
 
-export async function deletenote(id:number):Promise<ApiResult<{ id: number }>>{
+export async function requestDeleteNote(id:number):Promise<ApiResult<{ id: number }>>{
     try{
         const reqest = await fetch("http://localhost:3000/api/notes/delete",{
             method: 'DELETE',
