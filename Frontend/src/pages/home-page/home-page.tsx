@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import type { User } from "../../interface/interfaces";
 import "./home-page.css";
-import { requestCheckPlan } from "../../api/plans-api";
+import { requestCheckPlan } from "../../api/plans/check-plan";
 import { UpadatePalnCheck } from "../../hooks/updatepalns";
 import { formatPlanTime } from "../../utils/format-plan-time";
 import { hellotime } from "../../utils/hellotime";

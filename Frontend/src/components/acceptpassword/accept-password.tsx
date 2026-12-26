@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { User } from "../../interface/interfaces"
-import { requestStartPasswordChange } from "../../api/personnl-account-api";
+import { requestStartPasswordChange } from "../../api/sendMail/send-password-change-code";
 import closeeye from '../../img/eye-close.png'
 import openeye from '../../img/eye-open.png'
 import { useNavigate } from "react-router-dom";

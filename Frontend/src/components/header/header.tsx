@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import './header.css'
-import { requestLogout } from "../../api/login-api";
+import { requestLogout } from "../../api/auth/logout";
 import type { User } from "../../interface/interfaces";
 
 interface Props{

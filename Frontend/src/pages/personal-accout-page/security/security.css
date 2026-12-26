@@ -1,0 +1,181 @@
+.account-security {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .85rem 1rem;
+    padding: clamp(1rem, 3.5vw, 2rem);
+    border: 1px solid #405377;
+    border-radius: .5rem 1.5rem .5rem .5rem;
+    background: #1b2b48;
+    overflow-wrap: anywhere;
+}
+
+.account-security > :is(h1, a, h2, label, button) {
+    grid-column: 1 / -1;
+}
+
+.account-security > a {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-height: 2.75rem;
+    padding: .35rem .9rem;
+    box-sizing: border-box;
+    border: 1px solid #6f90dc;
+    border-radius: .55rem;
+    background: #273f70;
+    color: #faf8f1;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.account-security > a:hover {
+    background: #344f88;
+}
+
+.account-security > h2 {
+    margin: 0;
+    color: #c8d6ed;
+    font-size: .95rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.account-security > h2:has(+ .tumbler) {
+    grid-column: 1;
+    color: #faf8f1;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    font-weight: 650;
+}
+
+.account-security > .tumbler {
+    position: relative;
+    grid-column: 2;
+    width: 3.5rem;
+    height: 2.75rem;
+}
+
+.account-security > .tumbler::before {
+    content: "";
+    position: absolute;
+    inset: .4375rem 0;
+    box-sizing: border-box;
+    border: 1px solid #899ab9;
+    border-radius: 2rem;
+    background: #405377;
+}
+
+.account-security .tumbler > .circle {
+    position: absolute;
+    inset-block-start: .6875rem;
+    inset-inline-start: .25rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 50%;
+    background: #faf8f1;
+    pointer-events: none;
+}
+
+.account-security .tumbler > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.account-security .tumbler:has(> input:checked)::before {
+    border-color: #9fbaff;
+    background: #2a57be;
+}
+
+.account-security .tumbler:has(> input:checked) > .circle {
+    inset-inline-start: 1.875rem;
+}
+
+.account-security > :is(a, button):focus-visible,
+.account-security .tumbler:has(> input:focus-visible)::before {
+    outline: 2px solid #f5b76e;
+    outline-offset: 3px;
+}
+
+.account-security > .tumbler + label {
+    margin-top: .55rem;
+    padding-top: 1rem;
+    border-top: 1px solid #405377;
+    color: #faf8f1;
+    font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+    font-weight: 650;
+}
+
+.account-security > label + label {
+    color: #c8d6ed;
+}
+
+.account-security > button {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+    gap: .6rem .75rem;
+    align-items: center;
+    min-width: 0;
+    padding: .95rem clamp(.8rem, 2vw, 1.25rem);
+    border: 1px solid #ccd5e6;
+    border-radius: .5rem 1rem .5rem .5rem;
+    background: #faf8f1;
+    color: #152542;
+    font: inherit;
+    text-align: start;
+}
+
+.account-security > button > img {
+    grid-column: 1;
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+}
+
+.account-security > button > h3 {
+    grid-column: 2;
+    min-width: 0;
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.account-security > button > h3:first-of-type {
+    font-size: 1.06rem;
+    font-weight: 700;
+}
+
+.account-security > button > :is(.active, .passive) {
+    grid-area: 1 / 3;
+    justify-self: start;
+    padding: .25rem .6rem;
+    border-radius: 1rem;
+    font-size: .8125rem;
+    font-weight: 650;
+}
+
+.account-security > button > .active {
+    background: #dceee4;
+    color: #1c553b;
+}
+
+.account-security > button > .passive {
+    background: #e6e9f1;
+    color: #46546b;
+}
+
+@media (max-width: 44rem) {
+    .account-security > button {
+        grid-template-columns: 1.5rem minmax(0, 1fr);
+    }
+
+    .account-security > button > :is(.active, .passive) {
+        grid-area: auto / 1 / auto / -1;
+        margin-top: .15rem;
+    }
+}

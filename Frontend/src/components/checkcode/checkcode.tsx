@@ -4,10 +4,10 @@ import { Link, useNavigate } from "react-router-dom"
 import '../../pages/reg-page/reg.css'
 import './checkcode.css'
 
-interface Props<Succes extends object>{
+interface Props<Success extends object>{
     to?: string;
-    checkfunction: (code: string) => Promise<ApiResult<{ data: Succes }>>;
-    callback?: (value: Succes) => void
+    checkfunction: (code: string) => Promise<ApiResult<{ data?: Success }>>;
+    callback?: (value: Success | null) => void
 }   
 
 function checkcode(code: string){
@@ -16,7 +16,7 @@ function checkcode(code: string){
     else return true
 }
 
-export default function Checkcode<Succes extends object>({to, checkfunction, callback}: Props<Succes>){
+export default function Checkcode<Success extends object>({to, checkfunction, callback}: Props<Success>){
     const [code, Setcode] = useState<string>('')
     const [errormessage, setErrormessage] = useState('')
     const navigate = useNavigate()
@@ -48,7 +48,7 @@ export default function Checkcode<Succes extends object>({to, checkfunction, cal
                             if(check === true){
                                 const request = await checkfunction(code)
                                 if(request.status === true){
-                                    callback && callback(request.data)
+                                    (callback && request.data) && callback(request.data)
                                     to && navigate(to)
                                 }else setErrormessage(String(request.reason))
                             }else{

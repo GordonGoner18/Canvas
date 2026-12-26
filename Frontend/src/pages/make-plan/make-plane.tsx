@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { requestCreatePlan } from '../../api/plans-api'
+import { requestCreatePlan } from '../../api/plans/create-plan'
 import './make-plane.css'
 import type { PlanFroSend, User } from '../../interface/interfaces'
 import { useNavigate } from 'react-router-dom'

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { User } from '../../interface/interfaces'
 import './make-note.css'
-import { requestCreateNote } from '../../api/notes-api';
+import { requestCreateNote } from '../../api/notes/create-note';
 import { useNavigate } from 'react-router-dom';
 
 interface Props{

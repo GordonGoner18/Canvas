@@ -3,7 +3,7 @@ import './chage-password-page.css'
 import closeeye from '../../img/eye-close.png'
 import openeye from '../../img/eye-open.png'
 import { checkPassword } from '../../utils/validation'
-import { requestUpdatePassword } from '../../api/personnl-account-api'
+import { requestUpdatePassword } from '../../api/updateUser/update-password'
 import { useNavigate } from 'react-router-dom'
 
 export default function ChangePassword(){

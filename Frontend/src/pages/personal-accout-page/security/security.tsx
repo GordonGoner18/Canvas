@@ -10,7 +10,7 @@ import browser from '../../../img/browser.png'
 import time from '../../../img/clock.png'
 import locateicon from '../../../img/location.png'
 import { formatSesionTime } from "../../../utils/format-session-time"
-import { requestSendMailSwithToStepAuth } from "../../../api/personnl-account-api"
+import { requestSendMailSwithToStepAuth } from "../../../api/sendMail/send-two-step-code"
 
 function getOsIcon(os: string | null): string | undefined {
     switch (os?.trim().toLowerCase()) {
@@ -70,6 +70,7 @@ export function SecurityPage() {
                                 <img src={time} width={24} height={24} alt=""/>
                                 <h3>Истекает {formatSesionTime(session.expiresAt)}</h3>
                                 <h3 className={session.active ? 'active' : 'passive'}>{session.active ? 'Активна' : 'Не активна'}</h3>
+                                {user.currentsession === session.id ? <h3>Текущая сессия</h3> : <h3></h3>}
                             </button>
                         )
                     }) : <label>Сессий пока нет</label>

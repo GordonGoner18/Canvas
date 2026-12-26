@@ -2,7 +2,7 @@ import { useState } from "react"
 import type { Plans, User } from "../../interface/interfaces"
 import './plans-page.css'
 import { useNavigate } from "react-router-dom"
-import { requestCheckPlan } from "../../api/plans-api"
+import { requestCheckPlan } from "../../api/plans/check-plan"
 import { UpadatePalnCheck } from "../../hooks/updatepalns"
 import { formatPlanTime } from "../../utils/format-plan-time"
 

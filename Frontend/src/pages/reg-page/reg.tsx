@@ -4,7 +4,7 @@ import openeye from '../../img/eye-open.png'
 import closeeye from '../../img/eye-close.png'
 import { useState } from "react";
 import { checkEmail, checkPassword, checkName } from "../../utils/validation";
-import { requestSendRegEmail } from "../../api/reg-api";
+import { requestSendRegEmail } from "../../api/sendMail/send-reg-code";
 
 export default function Reg(){
     const [showpassword, setShowpassword] = useState<boolean>(false)

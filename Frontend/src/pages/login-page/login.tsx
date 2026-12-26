@@ -5,7 +5,7 @@ import openeye from '../../img/eye-open.png'
 import closeeye from '../../img/eye-close.png'
 import { useState } from "react";
 import { checkEmail, checkPassword} from "../../utils/validation";
-import { requestLogin } from "../../api/login-api";
+import { requestLogin } from "../../api/auth/login";
 import type { User } from "../../interface/interfaces";
 
 export default function Login({ setUser }: { setUser: (value: User | null) => void}){

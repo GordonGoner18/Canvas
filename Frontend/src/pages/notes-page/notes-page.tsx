@@ -4,7 +4,8 @@ import { formatNoteTime } from '../../utils/format-note-time';
 import editepng from "../../img/edite.png"
 import trash from "../../img/trash-can.png"
 import './note-page.css'
-import { requestDeleteNote, requestEditNote } from '../../api/notes-api';
+import { requestDeleteNote } from '../../api/notes/delete-note';
+import { requestEditNote } from '../../api/notes/edit-note';
 import { UpadateNotes } from '../../hooks/notes.updates';
 import { useNavigate } from 'react-router-dom';
 

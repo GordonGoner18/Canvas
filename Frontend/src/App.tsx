@@ -6,7 +6,7 @@ import Login from "./pages/login-page/login";
 import Checkcode from "./components/checkcode/checkcode";
 import { useEffect, useState } from "react";
 import Home from "./pages/home-page/home-page";
-import type { User, SuccesMessage } from "./interface/interfaces";
+import type { User } from "./interface/interfaces";
 import Notfound from "./pages/notfound-page/notfound-page";
 import { requestCurrentUser } from "./api/user-api";
 import Plans from './pages/plans-page/plans-page'
@@ -22,7 +22,8 @@ import { OtherSettingsPage } from "./pages/personal-accout-page/other/other";
 import { StatisticsPage } from "./pages/personal-accout-page/statistics/statistics";
 import ChangePassword from "./pages/chage-password-page/chage-password-page";
 import { requestCheckRegCode } from "./api/reg-api";
-import { requestSendMailSwithToStepAuth } from "./api/personnl-account-api";
+import { requestToStepAuthCheckCode } from "./api/checkCode/check-tostepauth-code";
+import { requestSwitchToStepAuthCheckCode } from "./api/checkCode/check-code-switchtostepauth";
 
 export default function App(){
   const [user, setUser] = useState<User | null>(null)
@@ -60,7 +61,7 @@ export default function App(){
             user !== null ?
             <Navigate
             to='/' replace/> : 
-            <Checkcode<{user: User}>
+            <Checkcode<User>
             to='/login'
             callback={setUser}
             checkfunction={requestCheckRegCode}
@@ -69,10 +70,19 @@ export default function App(){
           <Route path="tostepauth"element={
             user !== null ?
             <Navigate to='/reg' replace/> : 
-            <Checkcode
+            <Checkcode<User>
             to='/personal-account/security'
             callback={setUser}
-            checkfunction={requestSendMailSwithToStepAuth}
+            checkfunction={requestToStepAuthCheckCode}
+            />
+          }/>
+          <Route path="swithtostepauth"element={
+            user !== null ?
+            <Navigate to='/reg' replace/> : 
+            <Checkcode<User>
+            to='/personal-account/security'
+            callback={setUser}
+            checkfunction={requestSwitchToStepAuthCheckCode}
             />
           }/>
         <Route/>
