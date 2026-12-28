@@ -2,12 +2,14 @@ import { ConflictException, Injectable, NotFoundException } from '@nestjs/common
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { EmailEntetyForReg } from '../entities/codes.entity.js';
-import { CheckCodeDtoForReg, SendEmailDto, SendMessageDto } from '../dto/create-email.dto.js';
+import { CheckCodeDtoForReg } from '../dto/create-email.dto.js';
 import crypto from "node:crypto";
 import bcrypt from 'bcrypt';
 import { Users } from '../../users/entities/user.entity.js';
 import nodemailer from 'nodemailer';
 import { CODE_LIMIT_MS } from '../../../common/const/consts.js';
+import { formatRemainingTime } from '../../../common/utils/timeutils.js';
+import { EmailDto } from '../../users/dto/finduserbyemail.js';
 
 interface EmailMessage {
   email: string;
@@ -32,29 +34,22 @@ export class RegEmailService {
     },
   });
 
-  private formatRemainingTime(ms: number) {
-    const totalSeconds = Math.ceil(ms / 1000)
-    const minutes = Math.floor(totalSeconds / 60)
-    const seconds = String(totalSeconds % 60).padStart(2, '0')
-    return `${minutes}:${seconds}`
-  }
-
-  async SendEmailForReg({ email }: SendEmailDto) {
+  async SendEmailForReg(body: EmailDto) {
     const [user] = await this.UsersRepository.query(
-      'SELECT id FROM "Users" WHERE email = $1', [email]
+      'SELECT id FROM "Users" WHERE email = $1', [body.email]
     )
     if (user) throw new ConflictException('этот email уже используется')
 
     const [session] = await this.EmailRepositoryForReg.query<Pick<EmailEntetyForReg, 'expiresAt'>[]>(
-      'SELECT "expiresAt" FROM "EmailEntetyForReg" WHERE email = $1', [email]
+      'SELECT "expiresAt" FROM "EmailEntetyForReg" WHERE email = $1', [body.email]
     )
     if (session) {
       const remainingMs = session.expiresAt.getTime() - Date.now()
       if (remainingMs > 0) {
-        throw new ConflictException(`Повторите через ${this.formatRemainingTime(remainingMs)}`)
+        throw new ConflictException(`Повторите через ${formatRemainingTime(remainingMs)}`)
       }
       await this.EmailRepositoryForReg.query(
-        'DELETE FROM "EmailEntetyForReg" WHERE email = $1', [email]
+        'DELETE FROM "EmailEntetyForReg" WHERE email = $1', [body.email]
       )
     }
 
@@ -63,13 +58,13 @@ export class RegEmailService {
     const expiresAt = new Date(Date.now() + CODE_LIMIT_MS)
 
     await this.SendEmail({
-      email: email,
-      message: `Код для подтверждения ${email} : ${code}`,
+      email: body.email,
+      message: `Код для подтверждения ${body.email} : ${code}`,
       subject: 'Регистрация в Canvas',
     })
     await this.EmailRepositoryForReg.query(
       'INSERT INTO "EmailEntetyForReg" (code, email, "expiresAt") VALUES($1, $2, $3)',
-      [hash, email, expiresAt]
+      [hash, body.email, expiresAt]
     )
   }
 
@@ -94,6 +89,7 @@ export class RegEmailService {
       }
     }
   }
+  
   async SendEmail(body: EmailMessage){
     await this.transporter.sendMail({
       from: process.env.SMTP_USER,

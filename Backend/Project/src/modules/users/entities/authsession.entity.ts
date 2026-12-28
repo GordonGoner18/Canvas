@@ -14,7 +14,7 @@ export class AuthSessionEntity{
     userId: number;
     @Column()
     expiresAt: Date;
-    @Column()
+    @Column({ unique: true })
     token: string;
     @Column({nullable: true})
     os: string;

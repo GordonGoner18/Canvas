@@ -1,5 +1,5 @@
 import { CookieUtils } from '../../../common/utils/cookie.js';
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { AuthSessionEntity } from "../entities/authsession.entity.js";
 import { Repository } from "typeorm";
@@ -32,11 +32,12 @@ export class SessionService{
         }catch(err){
             if(!(err instanceof Error) || err.name !== 'AddressNotFoundError') throw new Error('не известная ошибка')
         }
-        const session = await this.authSessionRepository.query('INSERT INTO "authsession" ("userId", "expiresAt", token, active, os, browser, city, created_date) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING token',[userId, expriesAt, token, true, os, browser, city, new Date()])
-        return session[0].token
+        const session:Pick<AuthSessionEntity, 'token' | 'id'>[] = await this.authSessionRepository.query(
+            'INSERT INTO "authsession" ("userId", "expiresAt", token, active, os, browser, city, created_date) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING token, id'
+            ,[userId, expriesAt, token, true, os, browser, city, new Date()])
+        return session[0]
     }
     
-
     async FindSession(token: string){
         const session:AuthSessionEntity[] = await this.authSessionRepository.query('SELECT * FROM "authsession" WHERE token = $1',[token])
         if(session[0]){ 

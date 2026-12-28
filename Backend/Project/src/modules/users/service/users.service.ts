@@ -5,13 +5,9 @@ import { Repository } from 'typeorm';
 import { CreateUserDto } from '../dto/create-user.dto.js';
 import bcrypt from 'bcrypt';
 import { LoginDto, PasswordDto } from '../dto/logindto.js';
-import { RawUser } from '../../../common/interfaces/interfaces.js';
-import { PlansEntity } from '../../plans/entities/plan.entity.js';
-import { NotesEntity } from '../../notes/entities/note.entity.js';
-import { AuthSessionEntity } from '../entities/authsession.entity.js';
-import { getFullUser, getFullUserWithId } from '../../../common/utils/formatuser.js';
 import { CookieUtils } from '../../../common/utils/cookie.js';
 import { GetUser } from '../../../common/utils/getuser.js';
+import { formatUser } from '../../../common/utils/formatuser.js';
 
 
 @Injectable()
@@ -32,16 +28,12 @@ export class UsersService {
         }
     }
     
-    async login(body: LoginDto, token: string){
+
+    async login(body: LoginDto){
         const user:Users[] = await this.UserRepository.query('SELECT * FROM "Users" WHERE email = $1',[body.email])
         if(user[0]){
-            const moreUser = await this.GetUser.getRawAllById(user[0].id)
             if(await bcrypt.compare(body.password, user[0].password)){
-                const data: RawUser & {token: string} = {
-                    ...moreUser,
-                    token: token,
-                }
-                return getFullUserWithId(data)
+                return user[0]
             }else throw new ConflictException('не верный пароль')
         }else throw new NotFoundException('пользователь не найден')
     }
@@ -51,11 +43,7 @@ export class UsersService {
         const userId = await this.cookieUtils.requireUserId(token)
         const user = await this.GetUser.getRawAllById(userId)
         if(user.user){
-            const data: RawUser & {token: string} = {
-                ...user,
-                token: token,
-            }
-            return getFullUser(data)
+            return formatUser({...user},token)
         }else{
             throw new NotFoundException('пользователь не найден')
         }

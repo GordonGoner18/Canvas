@@ -1,30 +1,17 @@
-import type { User } from "../../interface/interfaces"
+import type { preUser } from "../../interface/interfaces"
 import type { ApiResult } from "../../types/types"
 
-export async function requestCheckRegCode(code: string): Promise<ApiResult<{user: User}>>{
-    const data = {
-        code: code,
-    }
-
-    try{
-        const reqest = await fetch('http://localhost:3000/api/email/checkcodeforreg',{
+export async function requestCheckRegCode(code: string, registration: preUser): Promise<ApiResult<{data: void}>> {
+    try {
+        const response = await fetch('http://localhost:3000/api/email/reg/checkcode', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            credentials: 'include',
-            body: JSON.stringify(data),
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...registration, code }),
         })
-        const parsed = await reqest.json()
-        if(reqest.ok){
-            return {status: true, user: parsed}
-        }else{
-            return {status: false, reason: parsed.message}
-        }
-
-    }catch(err: any){
-        console.log(err)
-        return {status: false, reason: String(err)}
+        if (response.ok) return { status: true, data: undefined }
+        const parsed = await response.json()
+        return { status: false, reason: String(parsed.message) }
+    } catch (error) {
+        return { status: false, reason: String(error) }
     }
-
 }

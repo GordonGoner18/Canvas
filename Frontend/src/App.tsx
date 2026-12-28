@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Guest from "./pages/guest-page/guest-page";
 import Layout from "./layout/header-layout/layout";
 import Reg from "./pages/reg-page/reg";
@@ -6,9 +6,8 @@ import Login from "./pages/login-page/login";
 import Checkcode from "./components/checkcode/checkcode";
 import { useEffect, useState } from "react";
 import Home from "./pages/home-page/home-page";
-import type { User } from "./interface/interfaces";
+import type { User, preUser } from "./interface/interfaces";
 import Notfound from "./pages/notfound-page/notfound-page";
-import { requestCurrentUser } from "./api/user-api";
 import Plans from './pages/plans-page/plans-page'
 import MakePlane from "./pages/make-plan/make-plane";
 import MakeNote from "./pages/make-note/make-note";
@@ -21,94 +20,88 @@ import { PersonalDataPage } from "./pages/personal-accout-page/data/data";
 import { OtherSettingsPage } from "./pages/personal-accout-page/other/other";
 import { StatisticsPage } from "./pages/personal-accout-page/statistics/statistics";
 import ChangePassword from "./pages/chage-password-page/chage-password-page";
-import { requestCheckRegCode } from "./api/reg-api";
 import { requestToStepAuthCheckCode } from "./api/checkCode/check-tostepauth-code";
 import { requestSwitchToStepAuthCheckCode } from "./api/checkCode/check-code-switchtostepauth";
+import { requestCurrentUser } from "./api/auth/current-user";
+import { requestCheckRegCode } from "./api/checkCode/check-reg-code";
 
 export default function App(){
+  const [email, setEmail] = useState<string>('')
   const [user, setUser] = useState<User | null>(null)
 
-  useEffect(()=>{
-    const auntefication = async () => {
-      try{
-        const getuser = await requestCurrentUser()
-        if(getuser.status){
-          setUser(getuser.user)
-          console.log(getuser.user)
-        }
-      }catch(err){
-        console.log(err)
-      }
-    }
-    auntefication()
-    return
-  },[])
+  const [registration, setRegistration] = useState<preUser | null>(null)
+  const [loading, setLoading] = useState(true)
+  const { pathname } = useLocation()
 
-  return(
+  useEffect(() => {
+    let active = true
+    requestCurrentUser().then(result => {
+      if (!active) return
+      if (result.status) setUser(result.user)
+      setLoading(false)
+    })
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => {
+    if (pathname !== '/checkcode/reg') setRegistration(null)
+  }, [pathname])
+
+  if (loading) return <p role="status">Загрузка…</p>
+
+  const home = <Navigate to="/" replace />
+  const login = <Navigate to="/login" replace />
+  const security = '/personal-account/security'
+
+  return (
     <div>
       <Routes>
-        <Route path="/" element={<Layout user={user}/>}>
-          <Route index element={user !== null ? <Home setUser={setUser} user={user}/> : <Guest/>}/>
-        </Route>
-        <Route path="/login" element={<Layout user={user}/>}>
-          <Route index element={user !== null ? <Navigate to={'/'}/> : < Login setUser={setUser}/>}/>
-        </Route>
-        <Route path="/reg" element={<Layout user={user}/>}>
-          <Route index element={user !== null ? <Reg/> : <Navigate to='/' replace/>}/>
-        </Route>
-        <Route path="/checkcode" element={<Layout user={user}/>}>
-          <Route path="reg" element={
-            user !== null ?
-            <Navigate
-            to='/' replace/> : 
+        <Route element={<Layout user={user} />}>
+          <Route path="/" element={user ? <Home setUser={setUser} user={user} /> : <Guest />} />
+          <Route path="/login" element={user ? home :
+            <Login setUser={setUser} email={email} setEmail={setEmail} />
+          } />
+          <Route path="/reg" element={user ? home :
+            <Reg email={email} setEmail={setEmail} onCodeSent={setRegistration} />
+          } />
+          <Route path="/checkcode/reg" element={user ? home : registration ?
+            <Checkcode<void>
+              to="/login"
+              backTo="/reg"
+              checkFunction={code => requestCheckRegCode(code, registration)}
+            /> : <Navigate to="/reg" replace />
+          } />
+          <Route path="/checkcode/tostepauth" element={user ? home : email ?
             <Checkcode<User>
-            to='/login'
-            callback={setUser}
-            checkfunction={requestCheckRegCode}
-            />
-          }/>
-          <Route path="tostepauth"element={
-            user !== null ?
-            <Navigate to='/reg' replace/> : 
+              to="/"
+              backTo="/login"
+              callback={setUser}
+              checkFunction={code => requestToStepAuthCheckCode(code, email)}
+            /> : login
+          } />
+          <Route path="/checkcode/swithtostepauth" element={user ?
             <Checkcode<User>
-            to='/personal-account/security'
-            callback={setUser}
-            checkfunction={requestToStepAuthCheckCode}
-            />
-          }/>
-          <Route path="swithtostepauth"element={
-            user !== null ?
-            <Navigate to='/reg' replace/> : 
-            <Checkcode<User>
-            to='/personal-account/security'
-            callback={setUser}
-            checkfunction={requestSwitchToStepAuthCheckCode}
-            />
-          }/>
-        <Route/>
+              to={security}
+              backTo={security}
+              callback={setUser}
+              checkFunction={requestSwitchToStepAuthCheckCode}
+            /> : login
+          } />
+          <Route path="/plans" element={user ? <Plans user={user} setUser={setUser} /> : login} />
+          <Route path="/makeplan" element={user ? <MakePlane user={user} setUser={setUser} /> : login} />
+          <Route path="/makenote" element={user ? <MakeNote user={user} setUser={setUser} /> : login} />
+          <Route path="/notes" element={user ? <NotesPage user={user} setUser={setUser} /> : login} />
         </Route>
-        <Route path="*" element={<Notfound/>}/> 
-        <Route path="/plans" element={<Layout user={user}/>}>
-          <Route index element={user !== null ? <Plans user={user} setUser={setUser}/> : <Login setUser={setUser}/>}/>
+        <Route path="/personal-account" element={user ? <AccountLayout user={user} /> : login}>
+          <Route index element={<PersonalAccount />} />
+          <Route path="accept-password" element={<AcceptPassword user={user} />} />
+          <Route path="change-password" element={<ChangePassword />} />
+          <Route path="security" element={<SecurityPage />} />
+          <Route path="personal-data" element={<PersonalDataPage />} />
+          <Route path="other" element={<OtherSettingsPage />} />
+          <Route path="statistics" element={<StatisticsPage />} />
         </Route>
-        <Route path="/makeplan" element={<Layout user={user}/>}>
-          <Route index element={user !== null ? <MakePlane setUser={setUser} user={user}/> : <Login setUser={setUser}/>}/>
-        </Route>
-        <Route path="/makenote" element={<Layout user={user}/>}>
-          <Route index element={user !== null ? <MakeNote setUser={setUser} user={user}/> : <Login setUser={setUser}/>}/>
-        </Route>
-        <Route path="/notes" element={<Layout user={user}/>}>
-          <Route index element={user !== null ? <NotesPage setUser={setUser} user={user}/> : <Login setUser={setUser}/>}/>
-        </Route>
-        <Route path="/personal-account" element={<AccountLayout user={user}/>}>
-          <Route index element={<PersonalAccount/>}/>
-          <Route path="accept-password" element={<AcceptPassword user={user}/>}/>
-          <Route path="change-password" element={<ChangePassword/>}/>
-          <Route path="security" element={<SecurityPage/>}/>
-          <Route path="personal-data" element={<PersonalDataPage/>}/>
-          <Route path="other" element={<OtherSettingsPage/>}/>
-          <Route path="statistics" element={<StatisticsPage/>}/>
-        </Route>
+        <Route path="*" element={<Notfound />} />
       </Routes>
     </div>
   )

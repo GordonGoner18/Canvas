@@ -1,7 +1,5 @@
-import { useOutletContext } from "react-router-dom";
-import type { User } from "../../interface/interfaces";
+import { Navigate } from "react-router-dom"
 
-export default function ToStepAuthPage(){
-    const {user} = useOutletContext<{user: User | null}>()
-    
+export default function ToStepAuthPage() {
+    return <Navigate to="/checkcode/tostepauth" replace />
 }

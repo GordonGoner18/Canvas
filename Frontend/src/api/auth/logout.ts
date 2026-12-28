@@ -9,11 +9,12 @@ export async function requestLogout():Promise<ApiResult>{
             },
             credentials: 'include',
         })
-        const parserd = await reqest.json()
         if(reqest.ok){
             window.location.reload()
             return {status: true}
-        }else return {status: false, reason: String(parserd)}
+        }
+        const parsed = await reqest.json()
+        return {status: false, reason: parsed.message}
     }catch(err){
         console.log(err)
         return {status: false, reason: String(err)}

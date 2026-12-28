@@ -1,4 +1,4 @@
-import { Body, Controller, NotFoundException, Patch, Post, Req, UseGuards } from "@nestjs/common";
+import { Body, Controller, Patch, Post, Req, UseGuards } from "@nestjs/common";
 import { PlansService } from "./service/plans.service.js";
 import { CreatePlanDto } from "./dto/create-plan.dto.js";
 import type { Request } from 'express';

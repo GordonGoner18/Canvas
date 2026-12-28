@@ -1,22 +1,23 @@
 import { useState } from "react"
-import type { ApiResult } from "../../types/types"
 import { Link, useNavigate } from "react-router-dom"
 import '../../pages/reg-page/reg.css'
 import './checkcode.css'
+import type { ApiResult } from "../../types/types";
 
-interface Props<Success extends object>{
-    to?: string;
-    checkfunction: (code: string) => Promise<ApiResult<{ data?: Success }>>;
-    callback?: (value: Success | null) => void
+interface Props<T>{
+    checkFunction: (code: string) => Promise<ApiResult<{data: T}>>;
+    callback?: (value: T) => void;
+    to: string;
+    backTo: string;
 }   
 
 function checkcode(code: string){
     if (code.length !== 6) return 'Введите код из 6 символов'    
-    else if(Number(code)) return 'Код состоит из чисел'
+    else if(!/^\d{6}$/.test(code)) return 'Код состоит из чисел'
     else return true
 }
 
-export default function Checkcode<Success extends object>({to, checkfunction, callback}: Props<Success>){
+export default function Checkcode<T>({checkFunction, callback, to, backTo}: Props<T>){
     const [code, Setcode] = useState<string>('')
     const [errormessage, setErrormessage] = useState('')
     const navigate = useNavigate()
@@ -38,22 +39,22 @@ export default function Checkcode<Success extends object>({to, checkfunction, ca
             />
             <p id="checkcode-error" className="error-message" role="alert">{errormessage}</p>
             <div className="checkcode-actions">
-                <Link to="/reg" className="checkcode-back">Назад</Link>
+                <Link to={backTo} className="checkcode-back">Назад</Link>
                 <button
                     type="button"
                     className="reg-submit"
                     onClick={ async () =>
                         {
-                            const check = checkcode(code)
-                            if(check === true){
-                                const request = await checkfunction(code)
-                                if(request.status === true){
-                                    (callback && request.data) && callback(request.data)
-                                    to && navigate(to)
-                                }else setErrormessage(String(request.reason))
-                            }else{
-                                setErrormessage(check)
-                            }
+                            const inputResult = checkcode(code)
+                            if(inputResult === true){
+                                const request = await checkFunction(code)
+                                if(request.status){
+                                    callback?.(request.data)
+                                    navigate(to, {replace: true})
+                                }else{
+                                    setErrormessage(request.reason)
+                                }
+                            }else setErrormessage(inputResult)
                         }
                     }
                 >

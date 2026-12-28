@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Link, useNavigate, useOutletContext } from "react-router-dom"
 import './security.css'
 import type { User } from "../../../interface/interfaces"
@@ -10,7 +11,7 @@ import browser from '../../../img/browser.png'
 import time from '../../../img/clock.png'
 import locateicon from '../../../img/location.png'
 import { formatSesionTime } from "../../../utils/format-session-time"
-import { requestSendMailSwithToStepAuth } from "../../../api/sendMail/send-two-step-code"
+import { requestSendMailSwithToStepAuth } from "../../../api/sendMail/send-switch-two-step-code"
 
 function getOsIcon(os: string | null): string | undefined {
     switch (os?.trim().toLowerCase()) {
@@ -35,6 +36,8 @@ function getOsIcon(os: string | null): string | undefined {
 export function SecurityPage() {
     const {user} = useOutletContext<{user: User | null}>()
     const navigate = useNavigate()
+    const [error, setError] = useState('')
+    const [sending, setSending] = useState(false)
 
     return (
         <section className="account-security">
@@ -46,12 +49,19 @@ export function SecurityPage() {
                 <span className="circle"></span>
                 <input
                     type="checkbox"
+                    checked={user?.tostepauth ?? false}
+                    disabled={sending}
                     onChange={async ()=> {
+                        setSending(true)
+                        setError('')
                         const reqest = await requestSendMailSwithToStepAuth()
-                        if(reqest.status) navigate('/checkcode/tostepauth')
+                        setSending(false)
+                        if(reqest.status) navigate('/checkcode/swithtostepauth')
+                        else setError(reqest.reason)
                     }}
                 ></input>
             </label>
+            {error && <p role="alert">{error}</p>}
             <label>Сессии</label>
             {
                 user?.sessions ?

@@ -18,6 +18,6 @@ export async function requestCurrentUser():Promise<ApiResult<{ user: User | null
         }
     }catch(err){
         console.log(err)
-        return {status: false}
+        return {status: false, reason: String(err)}
     }
 }

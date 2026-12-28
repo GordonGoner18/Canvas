@@ -7,11 +7,17 @@ import { useState } from "react";
 import { checkEmail, checkPassword} from "../../utils/validation";
 import { requestLogin } from "../../api/auth/login";
 import type { User } from "../../interface/interfaces";
+import { requestSendMailTwoStepAuth } from "../../api/sendMail/send-two-step-auth";
 
-export default function Login({ setUser }: { setUser: (value: User | null) => void}){
+interface Props{
+    setUser: (value: User | null) => void,
+    setEmail: (value: string) => void
+    email: string
+}
+
+export default function Login({ setUser,setEmail, email }: Props){
     const [showpassword, setShowpassword] = useState<boolean>(false)
     const [errormessage, setErrormessage] = useState<string>('')
-    const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
     const navigate = useNavigate()
 
@@ -25,13 +31,20 @@ export default function Login({ setUser }: { setUser: (value: User | null) => vo
             return false
         }else{
             setErrormessage('')
-            const reqest = await requestLogin({email: email, password: password})
-            if(reqest.status){
+            const reqest = await requestLogin(email,password)
+            if(reqest.status === true){
                 setUser(reqest.user)
                 console.log(reqest.user)
                 navigate('/')
+            }else if(reqest.status === '2fa'){
+                const sendCodeRequest = await requestSendMailTwoStepAuth(email)
+                if(sendCodeRequest.status === true){
+                    navigate('/checkcode/tostepauth')
+                }else{
+                    setErrormessage(String(sendCodeRequest.reason))
+                }
             }else{
-                setErrormessage(reqest.reason)
+                setErrormessage(String(reqest.reason))
             }
         }
     }

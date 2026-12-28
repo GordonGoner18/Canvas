@@ -1,5 +1,4 @@
-import { IsDate, IsDefined, IsObject, IsString, Matches, MaxLength, ValidateNested } from "class-validator";
-import { foremail } from "../../../common/regular-expression/regular-expression.js";
+import { IsDate, IsDefined, IsObject, IsString, MaxLength, ValidateNested } from "class-validator";
 import { Type } from "class-transformer";
 
 class PlanValueDto{

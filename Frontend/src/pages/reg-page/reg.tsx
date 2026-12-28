@@ -1,16 +1,22 @@
-import {  NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import './reg.css'
 import openeye from '../../img/eye-open.png'
 import closeeye from '../../img/eye-close.png'
 import { useState } from "react";
 import { checkEmail, checkPassword, checkName } from "../../utils/validation";
 import { requestSendRegEmail } from "../../api/sendMail/send-reg-code";
+import type { preUser } from "../../interface/interfaces"
 
-export default function Reg(){
+interface Props{
+    onCodeSent: (registration: preUser) => void
+    setEmail: (value: string) => void
+    email: string
+}
+
+export default function Reg({setEmail, email, onCodeSent}:Props){
     const [showpassword, setShowpassword] = useState<boolean>(false)
     const [errormessage, setErrormessage] = useState<string>('')
     const [name, setName] = useState<string>('')
-    const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
     const [repeat, setRepeat] = useState<string>('')
 
@@ -32,7 +38,8 @@ export default function Reg(){
             setErrormessage('')
             const reqest = await requestSendRegEmail(email)
             if(reqest.status){
-                navigate('/regemailcode')
+                onCodeSent({name, email, password})
+                navigate('/checkcode/reg')
             }else{
                 setErrormessage(String(reqest.reason))
             }

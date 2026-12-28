@@ -25,7 +25,7 @@ export class codeEntitySwithTwoStepAuth{
         name: "userId",
         referencedColumnName: 'id'
     })
-    user!: Users;
+    private user!: Users;
     @ManyToOne(()=>AuthSessionEntity, (session)=>session.token)
     @JoinColumn({
         name: "auth_token",
@@ -34,4 +34,22 @@ export class codeEntitySwithTwoStepAuth{
     session!: AuthSessionEntity
     @Column()
     expiresAt: Date;
+}
+
+@Entity('code_twostepauth')
+export class codeEntityTwoStepAuth{
+    @PrimaryGeneratedColumn()
+    id: number;
+    @Column({default: ''})
+    code: string;
+    @ManyToOne(()=>Users, (user)=>user.id)
+    @JoinColumn({
+        name: "userId",
+        referencedColumnName: 'id'
+    })
+    private user!: Users;
+    @Column()
+    expiresAt: Date;
+    @Column()
+    email: string;
 }

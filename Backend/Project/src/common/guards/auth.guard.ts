@@ -1,4 +1,4 @@
-import { BadRequestException, CanActivate, ConflictException, ExecutionContext, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
+import { BadRequestException, CanActivate, ConflictException, ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";
 import { SessionService } from "../../modules/users/service/users.cookie.service.js";
 import { SESSION_COOKIE_NAME } from "../const/consts.js";
 

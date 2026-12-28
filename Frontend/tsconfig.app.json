@@ -22,5 +22,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "../Backend/Project/src/modules/email/service/switchtosteauth.service.ts"]
+  "include": ["src"]
 }

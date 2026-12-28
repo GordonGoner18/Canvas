@@ -1,11 +1,7 @@
-import { NotesEntity } from "../../modules/notes/entities/note.entity.js"
-import { PlansEntity } from "../../modules/plans/entities/plan.entity.js"
-import { AuthSessionEntity } from "../../modules/users/entities/authsession.entity.js"
-import { Users } from "../../modules/users/entities/user.entity.js"
 import { FullUser, Notes, Plans, RawUser, sessions } from "../interfaces/interfaces.js"
 
-export function getFullUser(body: RawUser & {token: string}):Omit<FullUser, 'id'>{
-    const processpalns:Plans[] = body.plans.map((plan)=>({
+export function formatUser(body: RawUser, token: string):Omit<FullUser, 'id'>{
+    const formattedPlans:Plans[] = body.plans.map((plan)=>({
         plandate: plan.plandate,
         until: plan.until, 
         value: {
@@ -16,7 +12,7 @@ export function getFullUser(body: RawUser & {token: string}):Omit<FullUser, 'id'
         checkdate: plan.checkdate,
         id: plan.id,
     }))
-    const processnote:Notes[] = body.notes.map((note)=>({
+    const formattedNotes:Notes[] = body.notes.map((note)=>({
         notedate: note.notedate,
         value: {
             title: note.title,
@@ -25,7 +21,7 @@ export function getFullUser(body: RawUser & {token: string}):Omit<FullUser, 'id'
         },
         id: note.id
     }))
-    const processsession: sessions[] = body.sessions.map((session)=>({
+    const formattedSessions: sessions[] = body.sessions.map((session)=>({
         id: session.id,
         active: session.active,
         os: session.os,
@@ -34,26 +30,26 @@ export function getFullUser(body: RawUser & {token: string}):Omit<FullUser, 'id'
         expiresAt: session.expiresAt,
         created_date: session.created_date,
     }))
-    const currentsessionId = body.sessions.find((elemet) => elemet.token === body.token)?.id
-    const FullUser:Omit<FullUser, 'id'> & {currentsession: number | undefined} = {
+    const currentSessionId = body.sessions.find((session) => session.token === token)?.id
+    const formattedUser:Omit<FullUser, 'id'> & {currentsession: number | undefined} = {
         name: body.user.name,
         email: body.user.email,
         regdate: body.user.regdate,
         lastpasswordchange: body.user.lastpasswordchange,
-        currentsession: currentsessionId,
+        currentsession: currentSessionId,
         tostepauth: body.user.tostepauth,
-        note: processnote,
-        plans: processpalns,
-        sessions: processsession,
+        note: formattedNotes,
+        plans: formattedPlans,
+        sessions: formattedSessions,
     }
-    return FullUser
+    return formattedUser
 }
 
-export function getFullUserWithId(body: RawUser & {token: string}):FullUser{
-    const processuser = getFullUser(body)
-    const FullUser = {
-        ...processuser,
+export function formatUserWithId(body: RawUser, token: string):FullUser{
+    const userWithoutId = formatUser(body,token)
+    const formattedUser = {
+        ...userWithoutId,
         id: body.user.id
     }
-    return FullUser
+    return formattedUser
 }

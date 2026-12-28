@@ -1,23 +1,21 @@
+import { formatUser } from '../../../common/utils/formatuser.js';
 import { CookieUtils } from '../../../common/utils/cookie.js';
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Users } from '../entities/user.entity.js';
 import { Repository } from 'typeorm';
-import { CreateUserDto } from '../dto/create-user.dto.js';
 import bcrypt from 'bcrypt';
-import { EmailDto } from '../dto/finduserbyemail.js';
-import { LoginDto, PasswordDto } from '../dto/logindto.js';
-import { FullUser, Notes, Plans, sessions } from '../../../common/interfaces/interfaces.js';
-import { PlansEntity } from '../../plans/entities/plan.entity.js';
-import { NotesEntity } from '../../notes/entities/note.entity.js';
+import { PasswordDto } from '../dto/logindto.js';
+import { AuthSessionEntity } from '../entities/authsession.entity.js';
+import { GetUser } from '../../../common/utils/getuser.js';
 
 @Injectable()
 export class UsersEditService {
     constructor(
         @InjectRepository(Users) private UserRepository: Repository<Users>,
-        @InjectRepository(NotesEntity) private NotesRepository: Repository<NotesEntity>,
-        @InjectRepository(PlansEntity) private PlansRepository: Repository<PlansEntity>,
+        @InjectRepository(AuthSessionEntity) private AuthRepository: Repository<AuthSessionEntity>,
         private readonly cookieUtils: CookieUtils,
+        private readonly GetUser: GetUser,
     ){}
     
     
@@ -26,9 +24,13 @@ export class UsersEditService {
         const hash = await bcrypt.hash(body.password, 10)
         await this.UserRepository.query('UPDATE "Users" SET password = $1 WHERE id = $2',[hash, userId])
     }
-
-    async swithTwoStepAuth(){
-
+    
+    async swithTwoStepAuth(token: string){
+        const userId = await this.cookieUtils.requireUserId(token)
+        const user:Users[] = await this.AuthRepository.query('SELECT "tostepauth" FROM "Users" WHERE id = $1',[userId])
+        await this.UserRepository.query('UPDATE "Users" SET tostepauth = $1 WHERE id = $2',[!user[0].tostepauth, userId])
+        const updatedUser = await this.GetUser.getRawAllById(userId)
+        return formatUser({ ...updatedUser},token)
     }
     
 }

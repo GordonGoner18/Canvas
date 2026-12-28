@@ -1,7 +1,7 @@
 import { IsString, Matches, MaxLength, MinLength } from "class-validator";
 import { foremail } from "../../../common/regular-expression/regular-expression.js";
 
-export class SendEmailDto {
+export class EmailDto {
     @IsString()
     @Matches(foremail, {message: 'invalid email'})
     email: string;
@@ -37,6 +37,15 @@ export class CheckCodeDtoForReg {
 }
 
 export class CodeDto{
+    @MaxLength(6, {message: 'длинна кода должна быть 6 символов'})
+    @MinLength(6, {message: 'длинна кода должна быть 6 символов'})
+    code: string;
+}
+
+export class EmailCodeDto{
+    @IsString()
+    @Matches(foremail, {message: 'invalid email'})
+    email: string;
     @MaxLength(6, {message: 'длинна кода должна быть 6 символов'})
     @MinLength(6, {message: 'длинна кода должна быть 6 символов'})
     code: string;
