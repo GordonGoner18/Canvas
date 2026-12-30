@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Req, Res } from '@nestjs/common';
+import { Body, Controller, Get, Post, Req, Res } from '@nestjs/common';
 import { TwoStepAuthService } from '../service/twostepauth.service.js';
 import { EmailCodeDto, EmailDto } from '../dto/create-email.dto.js';
 import { GetUser } from '../../../common/utils/getuser.js';
@@ -27,7 +27,7 @@ export class TwoStepAuthController {
     const userAgent = req.get('user-agent') ?? ''
     const rawUser:RawUser = await this.GetUser.getRawAllById(userId)
     const ip = req.ip ?? ''
-    const newSession = await this.SessionService.CreateSession(userId, userAgent, ip)
+    const newSession = await this.SessionService.CreateAuthSession(userId, userAgent, ip)
     const processUser = formatUser({...rawUser}, newSession.token)
     res.cookie(SESSION_COOKIE_NAME, newSession.token,{
         httpOnly: true,

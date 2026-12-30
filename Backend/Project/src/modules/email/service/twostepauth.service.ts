@@ -1,4 +1,3 @@
-import { CookieUtils } from '../../../common/utils/cookie.js';
 import { ConflictException, GoneException, Injectable, NotFoundException } from "@nestjs/common";
 import { Users } from "../../users/entities/user.entity.js";
 import { InjectRepository } from "@nestjs/typeorm";
@@ -9,7 +8,7 @@ import { CODE_LIMIT_MS } from "../../../common/const/consts.js";
 import nodemailer from "nodemailer";
 import { codeEntityTwoStepAuth } from "../entities/codes.entity.js";
 import { User } from "../../../common/interfaces/interfaces.js";
-import { CodeDto, EmailCodeDto, EmailDto } from "../dto/create-email.dto.js";
+import { EmailCodeDto, EmailDto } from "../dto/create-email.dto.js";
 import { formatRemainingTime } from '../../../common/utils/timeutils.js';
 
 @Injectable()

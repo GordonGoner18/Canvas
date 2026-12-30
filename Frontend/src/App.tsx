@@ -12,7 +12,6 @@ import Plans from './pages/plans-page/plans-page'
 import MakePlane from "./pages/make-plan/make-plane";
 import MakeNote from "./pages/make-note/make-note";
 import { NotesPage } from "./pages/notes-page/notes-page";
-import { AcceptPassword } from "./components/acceptpassword/accept-password";
 import PersonalAccount from "./pages/personal-accout-page/main/personal-accout-page";
 import AccountLayout from "./layout/account-layout/layout";
 import { SecurityPage } from "./pages/personal-accout-page/security/security";
@@ -20,10 +19,13 @@ import { PersonalDataPage } from "./pages/personal-accout-page/data/data";
 import { OtherSettingsPage } from "./pages/personal-accout-page/other/other";
 import { StatisticsPage } from "./pages/personal-accout-page/statistics/statistics";
 import ChangePassword from "./pages/chage-password-page/chage-password-page";
-import { requestToStepAuthCheckCode } from "./api/checkCode/check-tostepauth-code";
-import { requestSwitchToStepAuthCheckCode } from "./api/checkCode/check-code-switchtostepauth";
+import { requestToStepAuthCheckCode } from "./api/sendMail/2fa/checkcode/check-tostepauth-code";
+import { requestSwitchToStepAuthCheckCode } from "./api/sendMail/2fa/checkcode/check-code-switchtostepauth";
 import { requestCurrentUser } from "./api/auth/current-user";
 import { requestCheckRegCode } from "./api/checkCode/check-reg-code";
+import { ConfirmPassword } from "./components/confirm-password/confirm-password";
+import { requestCheckPassword } from "./api/auth/check-password";
+import { requestEditePasswordCheckCode } from "./api/sendMail/2fa/checkcode/edite-password-checkcode";
 
 export default function App(){
   const [email, setEmail] = useState<string>('')
@@ -49,59 +51,88 @@ export default function App(){
 
   if (loading) return <p role="status">Загрузка…</p>
 
-  const home = <Navigate to="/" replace />
-  const login = <Navigate to="/login" replace />
+  const homeNav = <Navigate to="/" replace />
+  const loginNav = <Navigate to="/login" replace />
   const security = '/personal-account/security'
 
   return (
     <div>
       <Routes>
         <Route element={<Layout user={user} />}>
+          <Route path="*" element={<Notfound />} />
+
           <Route path="/" element={user ? <Home setUser={setUser} user={user} /> : <Guest />} />
-          <Route path="/login" element={user ? home :
-            <Login setUser={setUser} email={email} setEmail={setEmail} />
-          } />
-          <Route path="/reg" element={user ? home :
-            <Reg email={email} setEmail={setEmail} onCodeSent={setRegistration} />
-          } />
-          <Route path="/checkcode/reg" element={user ? home : registration ?
-            <Checkcode<void>
-              to="/login"
-              backTo="/reg"
-              checkFunction={code => requestCheckRegCode(code, registration)}
-            /> : <Navigate to="/reg" replace />
-          } />
-          <Route path="/checkcode/tostepauth" element={user ? home : email ?
-            <Checkcode<User>
-              to="/"
-              backTo="/login"
-              callback={setUser}
-              checkFunction={code => requestToStepAuthCheckCode(code, email)}
-            /> : login
-          } />
-          <Route path="/checkcode/swithtostepauth" element={user ?
-            <Checkcode<User>
-              to={security}
-              backTo={security}
-              callback={setUser}
-              checkFunction={requestSwitchToStepAuthCheckCode}
-            /> : login
-          } />
-          <Route path="/plans" element={user ? <Plans user={user} setUser={setUser} /> : login} />
-          <Route path="/makeplan" element={user ? <MakePlane user={user} setUser={setUser} /> : login} />
-          <Route path="/makenote" element={user ? <MakeNote user={user} setUser={setUser} /> : login} />
-          <Route path="/notes" element={user ? <NotesPage user={user} setUser={setUser} /> : login} />
+          <Route path="/plans" element={user ? <Plans user={user} setUser={setUser} /> : loginNav} />
+          <Route path="/makeplan" element={user ? <MakePlane user={user} setUser={setUser} /> : loginNav} />
+          <Route path="/makenote" element={user ? <MakeNote user={user} setUser={setUser} /> : loginNav} />
+          <Route path="/notes" element={user ? <NotesPage user={user} setUser={setUser} /> : loginNav} />
+          <Route path="/login" element={user ? homeNav : <Login setUser={setUser} email={email} setEmail={setEmail} />} />
+          <Route path="/reg" element={user ? homeNav : <Reg email={email} setEmail={setEmail} onCodeSent={setRegistration} />} />
+
+          <Route path="checkcode">
+
+            <Route path="reg" element={user ? homeNav : registration ?
+              <Checkcode<void>
+                to="/login"
+                backTo="/reg"
+                checkFunction={code => requestCheckRegCode(code, registration)}
+              /> : <Navigate to="/" replace />
+            }/>
+
+            <Route path="tostepauth" element={user ? homeNav : email ?
+              <Checkcode<User>
+                to="/"
+                backTo="/login"
+                callback={setUser}
+                checkFunction={code => requestToStepAuthCheckCode(code, email)}
+              /> : loginNav
+            }/>
+
+            <Route path="switchtostepauth" element={user ?
+              <Checkcode<User>
+                to={security}
+                backTo={security}
+                callback={setUser}
+                checkFunction={requestSwitchToStepAuthCheckCode}
+              /> : loginNav
+            }/>
+
+            <Route path="editepassword" element={user ?
+              <Checkcode
+                to={security}
+                backTo={"/confirmpassword/editepassword"}
+                checkFunction={requestEditePasswordCheckCode}
+              /> : loginNav
+            }/>
+
+          </Route>
+
+          <Route path="/confirmpassword">
+
+            <Route path='editepassword' element={user ? (
+              <ConfirmPassword
+                requestCheckPassword={requestCheckPassword}
+                to="/personal-account/change-password"
+                backTo={security}
+                twoStepAuthRoute="/checkcode/editepassword"
+              />
+            ) : loginNav} />
+
+          </Route>
+
+
         </Route>
-        <Route path="/personal-account" element={user ? <AccountLayout user={user} /> : login}>
+
+        <Route path="/personal-account" element={user ? <AccountLayout user={user} /> : loginNav}>
+
           <Route index element={<PersonalAccount />} />
-          <Route path="accept-password" element={<AcceptPassword user={user} />} />
           <Route path="change-password" element={<ChangePassword />} />
           <Route path="security" element={<SecurityPage />} />
           <Route path="personal-data" element={<PersonalDataPage />} />
           <Route path="other" element={<OtherSettingsPage />} />
           <Route path="statistics" element={<StatisticsPage />} />
+
         </Route>
-        <Route path="*" element={<Notfound />} />
       </Routes>
     </div>
   )

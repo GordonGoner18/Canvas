@@ -32,7 +32,7 @@ export default function AccountSidePannel(){
             ],
         },
         {
-            to: '/personal-account/accept-password',
+            to: '/confirmpassword/editepassword',
             title: 'Смена пароля — подтвердить текущий пароль',
             word: [
                 'Сменить пароль', 'пароль', 'смена пароля', 'изменить пароль', 'поменять пароль',

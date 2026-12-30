@@ -8,6 +8,7 @@ import { LoginDto, PasswordDto } from '../dto/logindto.js';
 import { CookieUtils } from '../../../common/utils/cookie.js';
 import { GetUser } from '../../../common/utils/getuser.js';
 import { formatUser } from '../../../common/utils/formatuser.js';
+import { User } from '../../../common/interfaces/interfaces.js';
 
 
 @Injectable()
@@ -52,10 +53,10 @@ export class UsersService {
     async CheckPassword(body: PasswordDto,token: string){
         const userId = await this.cookieUtils.requireUserId(token)
         if(userId){
-            const user = await this.UserRepository.query('SELECT password FROM "Users" WHERE id = $1',[userId])
+            const user:Users[] = await this.UserRepository.query('SELECT * FROM "Users" WHERE id = $1',[userId])
             if(user[0].password){
                 if(await bcrypt.compare(body.password, user[0].password)){
-                    return true
+                    return user
                 }else throw new ConflictException('не верный паароль')
             }else throw new NotFoundException('пользователь не найден')
         }else throw new NotFoundException('сессия не найдена')

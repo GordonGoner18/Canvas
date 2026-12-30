@@ -1,13 +1,13 @@
-import type { ApiResult } from "../../types/types";
+import type { ApiResult } from "../../../../types/types";
 
-export async function requestSendMailTwoStepAuth(emial: string):Promise<ApiResult>{
+export async function requestSendMailSwithToStepAuth():Promise<ApiResult>{
     try{
-        const request = await fetch('http://localhost:3000/api/email/twostepauth/sendcode',{
-            method: "POST",
+        const request = await fetch('http://localhost:3000/api/email/swithtwostepauth/sendcode',{
+            method: "GET",
             headers: {
                 "Content-Type":"application/json"
             },
-            body: JSON.stringify({email: emial})
+            credentials: 'include',
         })
         if(request.ok) return {status: true}
         const parsed = await request.json()

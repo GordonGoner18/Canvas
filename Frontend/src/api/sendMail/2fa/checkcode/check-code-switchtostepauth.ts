@@ -1,5 +1,5 @@
-import type { User } from "../../interface/interfaces";
-import type { ApiResult } from "../../types/types";
+import type { User } from "../../../../interface/interfaces";
+import type { ApiResult } from "../../../../types/types";
 
 export async function requestSwitchToStepAuthCheckCode(code: string):Promise<ApiResult<{data: User}>>{
     try{

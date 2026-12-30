@@ -53,3 +53,21 @@ export class codeEntityTwoStepAuth{
     @Column()
     email: string;
 }
+
+@Entity('code_edite_password')
+export class codeEntityEditePassword {
+    @PrimaryGeneratedColumn()
+    id: number;
+    @Column({default: ''})
+    code: string;
+    @ManyToOne(()=>Users, (user)=>user.id)
+    @JoinColumn({
+        name: "userId",
+        referencedColumnName: 'id'
+    })
+    private user!: Users;
+    @Column()
+    expiresAt: Date;
+    @Column()
+    email: string;
+}

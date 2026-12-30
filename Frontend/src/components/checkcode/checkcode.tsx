@@ -5,7 +5,7 @@ import './checkcode.css'
 import type { ApiResult } from "../../types/types";
 
 interface Props<T>{
-    checkFunction: (code: string) => Promise<ApiResult<{data: T}>>;
+    checkFunction: (code: string) => Promise<ApiResult<{data?: T}>>;
     callback?: (value: T) => void;
     to: string;
     backTo: string;
@@ -46,10 +46,10 @@ export default function Checkcode<T>({checkFunction, callback, to, backTo}: Prop
                     onClick={ async () =>
                         {
                             const inputResult = checkcode(code)
-                            if(inputResult === true){
+                            if(inputResult === true){ 
                                 const request = await checkFunction(code)
                                 if(request.status){
-                                    callback?.(request.data)
+                                    if(request.data) callback?.(request.data)
                                     navigate(to, {replace: true})
                                 }else{
                                     setErrormessage(request.reason)

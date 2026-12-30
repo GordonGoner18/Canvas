@@ -7,7 +7,12 @@ export type ApiResult<
     | ({ status: true } & Success)
     | ({ status: false } & Failure)
 
-export type LoginResult =
+export type AuthFlowResult =
     | { status: true, user: User }
+    | { status: '2fa' }
+    | { status: false, reason?: string }
+
+export type CheckPasswordResult =
+    | { status: true }
     | { status: '2fa' }
     | { status: false, reason?: string }

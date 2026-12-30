@@ -7,7 +7,7 @@ import { useState } from "react";
 import { checkEmail, checkPassword} from "../../utils/validation";
 import { requestLogin } from "../../api/auth/login";
 import type { User } from "../../interface/interfaces";
-import { requestSendMailTwoStepAuth } from "../../api/sendMail/send-two-step-auth";
+import { requestSendMailTwoStepAuth } from "../../api/sendMail/2fa/sendcode/send-two-step-auth";
 
 interface Props{
     setUser: (value: User | null) => void,
