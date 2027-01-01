@@ -1,4 +1,4 @@
-import { Column, Entity, JoinColumn, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Users } from "./user.entity.js";
 import { AuthSessionEntity } from "./authsession.entity.js";
 
@@ -6,7 +6,7 @@ import { AuthSessionEntity } from "./authsession.entity.js";
 export class EditePasswordSessionEntity {
     @PrimaryGeneratedColumn()
     id: number;
-    @OneToMany(()=>Users,(user)=>user.id)
+    @ManyToOne(()=>Users,(user)=>user.id)
     @JoinColumn({
         name: 'userId',
         referencedColumnName: 'id',
@@ -17,7 +17,7 @@ export class EditePasswordSessionEntity {
     expiresAt: Date;
     @Column({ unique: true })
     token: string;
-    @OneToMany(()=>AuthSessionEntity,(session)=>session.token)
+    @ManyToOne(()=>AuthSessionEntity,(session)=>session.token)
     @JoinColumn({
         name: 'authToken',
         referencedColumnName: 'token'

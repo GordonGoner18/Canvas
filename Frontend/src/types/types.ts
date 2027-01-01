@@ -15,4 +15,4 @@ export type AuthFlowResult =
 export type CheckPasswordResult =
     | { status: true }
     | { status: '2fa' }
-    | { status: false, reason?: string }
+    | { status: false, reason: string }

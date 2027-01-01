@@ -64,15 +64,16 @@ export class SessionService{
         const token = await crypto.randomBytes(30).toString('hex')
         const expriesAt = new Date(Date.now() + EDITE_PASSWORD_SESSION_LIMIT)
         const session:Pick<EditePasswordSessionEntity, 'token' | 'id'>[] = await this.authSessionRepository.query(
-            'INSERT INTO "edite_password_session" ("userId", "expiresAt", token, created_date) VALUES ($1, $2, $3, $4) RETURNING token, id'
-            ,[userId, expriesAt, token, new Date()])
+            'INSERT INTO "edite_password_session" ("userId", "expiresAt", token, created_date, "authToken") VALUES ($1, $2, $3, $4, $5) RETURNING token, id',
+            [userId, expriesAt, token, new Date(), authToken])
             return session[0].token
         }
         
-        async killEditePasswordSession(sessionToken: string){
+        async killEditePasswordSession(sessionToken: string, authToken: string){
+        const userId = await this.cookieUtils.requireUserId(authToken)
         await this.EditePasswordSessionRepository.query(
             'DELETE FROM "edite_password_session" WHERE token = $1 AND "userId" = $2',
-            [sessionToken]
+            [sessionToken, userId]
         )
     }
 

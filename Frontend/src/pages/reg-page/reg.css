@@ -139,3 +139,7 @@ body:has(.Reg-body) {
     padding-block: 1rem;
     border-top: 1px solid #37435c;
 }
+
+.Reg-body .error-message:empty {
+    display: none;
+}

@@ -1,0 +1,54 @@
+.account-data {
+    --section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9dcff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 7 0 0 1 16 0'/%3E%3C/svg%3E");
+}
+
+.account-email {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid #405377;
+    padding-top: 1.25rem;
+}
+
+.account-email h2 {
+    margin: 0;
+    color: #dce5f8;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 600;
+}
+
+.account-email a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .6rem;
+    min-height: 2.875rem;
+    padding-inline: 1rem;
+    border-radius: .55rem;
+    background: #dce7ff;
+    color: #183976;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.account-email a:hover {
+    background: #faf8f1;
+}
+
+.account-email a:focus-visible {
+    outline: 3px solid #f5b76e;
+    outline-offset: 3px;
+}
+
+.account-email img {
+    object-fit: contain;
+    filter: brightness(0) opacity(.75);
+}
+
+@media (max-width: 32rem) {
+    .account-email a {
+        flex: 1 0 auto;
+    }
+}

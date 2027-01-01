@@ -5,7 +5,7 @@ export async function requestCheckPassword(password: string): Promise<CheckPassw
         password: password,
     }
     try{
-        const request = await fetch('http://localhost:3000/api/changepassword/checkpassword', {
+        const request = await fetch('http://localhost:3000/api/editepassword/checkpassword', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

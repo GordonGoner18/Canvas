@@ -68,6 +68,40 @@ export class codeEntityEditePassword {
     private user!: Users;
     @Column()
     expiresAt: Date;
+}
+
+@Entity('code_edite_email')
+export class codeEntityEditeEmail {
+    @PrimaryGeneratedColumn()
+    id: number;
+    @Column({default: ''})
+    code: string;
+    @ManyToOne(()=>Users, (user)=>user.id)
+    @JoinColumn({
+        name: "userId",
+        referencedColumnName: 'id'
+    })
+    private user!: Users;
+    @Column()
+    expiresAt: Date;
     @Column()
     email: string;
+}
+
+@Entity('code_check_email')
+export class codeEntityCheckEmail{
+    @PrimaryGeneratedColumn()
+    id: number;
+    @Column({default: ''})
+    code: string;
+    @Column({unique: true})
+    email: string;
+    @Column()
+    expiresAt: Date;
+    @ManyToOne(()=>Users, (user)=>user.id)
+    @JoinColumn({
+        name: "userId",
+        referencedColumnName: 'id'
+    })
+    private user!: Users;
 }

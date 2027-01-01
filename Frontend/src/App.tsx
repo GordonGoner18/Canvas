@@ -18,6 +18,7 @@ import { SecurityPage } from "./pages/personal-accout-page/security/security";
 import { PersonalDataPage } from "./pages/personal-accout-page/data/data";
 import { OtherSettingsPage } from "./pages/personal-accout-page/other/other";
 import { StatisticsPage } from "./pages/personal-accout-page/statistics/statistics";
+import ChangeEmail from "./pages/change-email-page/chage-email";
 import ChangePassword from "./pages/chage-password-page/chage-password-page";
 import { requestToStepAuthCheckCode } from "./api/sendMail/2fa/checkcode/check-tostepauth-code";
 import { requestSwitchToStepAuthCheckCode } from "./api/sendMail/2fa/checkcode/check-code-switchtostepauth";
@@ -26,6 +27,8 @@ import { requestCheckRegCode } from "./api/checkCode/check-reg-code";
 import { ConfirmPassword } from "./components/confirm-password/confirm-password";
 import { requestCheckPassword } from "./api/auth/check-password";
 import { requestEditePasswordCheckCode } from "./api/sendMail/2fa/checkcode/edite-password-checkcode";
+import { requestEditeEmailCheckCode } from "./api/sendMail/2fa/checkcode/check-code-edite-email";
+import { requestCheckEmail } from "./api/checkCode/check-email";
 
 export default function App(){
   const [email, setEmail] = useState<string>('')
@@ -68,6 +71,8 @@ export default function App(){
           <Route path="/notes" element={user ? <NotesPage user={user} setUser={setUser} /> : loginNav} />
           <Route path="/login" element={user ? homeNav : <Login setUser={setUser} email={email} setEmail={setEmail} />} />
           <Route path="/reg" element={user ? homeNav : <Reg email={email} setEmail={setEmail} onCodeSent={setRegistration} />} />
+          <Route path="change-password" element={user ? <ChangePassword /> : loginNav} />
+          <Route path="changeemail" element={user ? <ChangeEmail /> : loginNav} />
 
           <Route path="checkcode">
 
@@ -99,9 +104,26 @@ export default function App(){
 
             <Route path="editepassword" element={user ?
               <Checkcode
-                to={security}
+                to="/change-password"
                 backTo={"/confirmpassword/editepassword"}
                 checkFunction={requestEditePasswordCheckCode}
+              /> : loginNav
+            }/>
+
+            <Route path="editeemail" element={user ?
+              <Checkcode<void> key="current-email"
+                to="/changeemail"
+                backTo="/personal-account/personal-data"
+                checkFunction={requestEditeEmailCheckCode}
+              /> : loginNav
+            }/>
+
+            <Route path="checkemail" element={user ?
+              <Checkcode<User> key="new-email"
+                to="/personal-account/personal-data"
+                backTo="/change-email"
+                callback={setUser}
+                checkFunction={requestCheckEmail}
               /> : loginNav
             }/>
 
@@ -112,7 +134,7 @@ export default function App(){
             <Route path='editepassword' element={user ? (
               <ConfirmPassword
                 requestCheckPassword={requestCheckPassword}
-                to="/personal-account/change-password"
+                to="/change-password"
                 backTo={security}
                 twoStepAuthRoute="/checkcode/editepassword"
               />
@@ -126,7 +148,6 @@ export default function App(){
         <Route path="/personal-account" element={user ? <AccountLayout user={user} /> : loginNav}>
 
           <Route index element={<PersonalAccount />} />
-          <Route path="change-password" element={<ChangePassword />} />
           <Route path="security" element={<SecurityPage />} />
           <Route path="personal-data" element={<PersonalDataPage />} />
           <Route path="other" element={<OtherSettingsPage />} />

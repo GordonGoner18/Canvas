@@ -8,6 +8,7 @@ import bcrypt from 'bcrypt';
 import { PasswordDto } from '../dto/logindto.js';
 import { AuthSessionEntity } from '../entities/authsession.entity.js';
 import { GetUser } from '../../../common/utils/getuser.js';
+import { EmailDto } from '../dto/finduserbyemail.js';
 
 @Injectable()
 export class UsersEditService {
@@ -33,4 +34,11 @@ export class UsersEditService {
         return formatUser({ ...updatedUser},token)
     }
     
+    async EditeEmial(email: string, authtoken: string){
+        const userId = await this.cookieUtils.requireUserId(authtoken)
+        await this.UserRepository.query('UPDATE "Users" SET email = $1 WHERE id = $2',[email, userId])
+        const rawuser = await this.GetUser.getRawAllById(userId)
+        return formatUser(rawuser, authtoken)
+    }
+
 }

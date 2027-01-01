@@ -54,3 +54,33 @@ div:has(> .sidePanel) + section > h1 {
         grid-template-areas: "header" "menu" "content" "footer";
     }
 }
+
+:is(.account-data, .account-other, .account-statistics) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(.85rem, 2vw, 1.5rem);
+    padding: clamp(1rem, 3.5vw, 2rem);
+    border: 1px solid #405377;
+    border-radius: .5rem 1.5rem .5rem .5rem;
+    background: #1b2b48;
+    overflow-wrap: anywhere;
+}
+
+:is(.account-data, .account-other, .account-statistics)::before {
+    content: "";
+    width: clamp(2.75rem, 5vw, 4rem);
+    aspect-ratio: 1;
+    border-radius: .85rem;
+    background: #2a4372 var(--section-icon) center / 56% no-repeat;
+}
+
+:is(.account-data, .account-other, .account-statistics) > :not(h1) {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 54rem) {
+    :is(.account-data, .account-other, .account-statistics) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

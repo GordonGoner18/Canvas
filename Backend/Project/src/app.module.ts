@@ -1,5 +1,7 @@
+import { ChangeEmailModule } from './modules/change-email.module.js';
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
+import { ChangePasswordModule } from './modules/change-password.module.js';
 import { UsersModule } from './modules/users/users.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { EmailModule } from './modules/email/email.module.js';
@@ -29,6 +31,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     UsersModule,
     EmailModule,
+    ChangeEmailModule,
+    ChangePasswordModule,
     PlansModule,
     NotesModule,
   ],

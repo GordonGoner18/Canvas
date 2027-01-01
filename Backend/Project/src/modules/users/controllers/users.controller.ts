@@ -1,21 +1,19 @@
-import { UsersEditService } from '../users.edite.service.js';
-import { Controller, Get, Post, Body, Patch, UseGuards, Req, Res, BadRequestException } from '@nestjs/common';
-import { UsersService } from '../users.service.js';
-import { LoginDto, PasswordDto } from '../../dto/logindto.js';
-import { AuthGuard } from '../../../../common/guards/auth.guard.js';
+import { Controller, Get, Post, Body, UseGuards, Req, Res } from '@nestjs/common';
+import { UsersService } from '../service/users.service.js';
+import { LoginDto } from '../dto/logindto.js';
+import { AuthGuard } from '../../../common/guards/auth.guard.js';
 import type { Request, Response } from 'express';
-import { SessionService } from '../users.cookie.service.js';
-import { SESSION_COOKIE_NAME, SESSION_LIMIT_MS } from '../../../../common/const/consts.js';
-import { FullUser, RawUser } from '../../../../common/interfaces/interfaces.js';
-import { GetUser } from '../../../../common/utils/getuser.js';
-import { formatUser } from '../../../../common/utils/formatuser.js';
+import { SessionService } from '../service/users.cookie.service.js';
+import { SESSION_COOKIE_NAME, SESSION_LIMIT_MS } from '../../../common/const/consts.js';
+import { FullUser, RawUser } from '../../../common/interfaces/interfaces.js';
+import { GetUser } from '../../../common/utils/getuser.js';
+import { formatUser } from '../../../common/utils/formatuser.js';
 
 
 @Controller('api/')
 export class UsersController {
   constructor
   (
-  private readonly usersEditService: UsersEditService,
   private readonly usersService: UsersService,
   private readonly SessionService: SessionService,
   private readonly GetUser: GetUser,
@@ -75,14 +73,4 @@ export class UsersController {
     const user = await this.usersService.Authentication(token)
     return user
   }
-
-  @UseGuards(AuthGuard)
-  @Patch('updatepassword')
-  async UpdatePassword(@Body() body: PasswordDto, @Req() req: Request){
-    const token = req.cookies[SESSION_COOKIE_NAME]
-    await this.usersEditService.UpadePassword(body, token)
-  }
-
-  
-
 }

@@ -1,0 +1,48 @@
+.Reg-body.change-email {
+    width: min(100% - .5rem, 28rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+}
+
+.change-email input {
+    min-height: 3.25rem;
+    padding-inline-start: 2.85rem;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23426097' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='3'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/svg%3E") .9rem center / 1.25rem no-repeat;
+}
+
+.change-email .error-message {
+    margin: 0;
+}
+
+.change-email-actions {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: .75rem;
+    margin-top: .75rem;
+}
+
+.change-email-actions .reg-submit {
+    margin: 0;
+}
+
+.change-email-actions a {
+    display: grid;
+    place-items: center;
+    min-height: 2.875rem;
+    padding-inline: .5rem;
+    border: 1px solid #8190aa;
+    border-radius: .5rem;
+    color: #21407a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.change-email-actions a:hover {
+    background: #e5ebf7;
+}
+
+@media (max-width: 24rem) {
+    .change-email-actions {
+        grid-template-columns: 1fr;
+    }
+}

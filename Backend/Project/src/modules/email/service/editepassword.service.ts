@@ -42,8 +42,8 @@ export class EditePasswordService {
     const expiresAt = new Date(Date.now() + CODE_LIMIT_MS);
 
     await this.passwordCodeRepository.query(
-      'INSERT INTO "code_edite_password" (code, "userId", "expiresAt", email) VALUES ($1, $2, $3, $4)',
-      [hash, userId, expiresAt, user.email],
+      'INSERT INTO "code_edite_password" (code, "userId", "expiresAt") VALUES ($1, $2, $3)',
+      [hash, userId, expiresAt],
     );
     await this.mailService.SendEmail({
       email: user.email,
@@ -55,8 +55,8 @@ export class EditePasswordService {
     });
   }
 
-  async checkCode(body: CodeDto, token: string): Promise<void> {
-    const userId = await this.cookieUtils.requireUserId(token);
+  async checkCode(body: CodeDto, authtoken: string): Promise<void> {
+    const userId = await this.cookieUtils.requireUserId(authtoken)
     const [entry] = await this.passwordCodeRepository.query<Pick<codeEntityEditePassword, 'id' | 'code' | 'expiresAt'>[]>(
       'SELECT id, code, "expiresAt" FROM "code_edite_password" WHERE "userId" = $1 ORDER BY id DESC LIMIT 1',
       [userId],

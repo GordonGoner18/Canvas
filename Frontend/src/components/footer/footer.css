@@ -1,3 +1,17 @@
-footer label{
-    color: white;
+#root > div > footer {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding-block: 1rem;
+    border-top: 1px solid #37435c;
+    color: #bbc8df;
+    font: 500 .9375rem / 1.5 system-ui, sans-serif;
+}
+
+#root > div > footer::before {
+    content: "";
+    flex: 0 0 1.5rem;
+    height: .2rem;
+    border-radius: 1rem;
+    background: #99b5ff;
 }
